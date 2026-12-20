@@ -105,7 +105,7 @@
 
       <div class="article-content">
         <p>
-          Eleven Max/MSP tips, tricks and patterns stemming from my work with
+          Ten Max/MSP tips, tricks and patterns stemming from my work with
           the Chaos Conductor, the instrument I perform with. Each one is cut
           down to a
           small example and tested in Max 9.2.2: copy it, paste it into Max,
@@ -145,10 +145,6 @@
           <li>
             <a href="#bernoulli-gate">Bernoulli gate</a>: set the density of
             events, by letting each bang through with probability p.
-          </li>
-          <li>
-            <a href="#birandf">Bipolar random float</a>: random jitter around
-            a value, in ±range set by one number.
           </li>
           <li>
             <a href="#normalize">Normalise</a>: turn a list of weights into
@@ -217,25 +213,6 @@
           Clipboard (or open a new patcher and Edit &gt; Paste). The example
           runs as pasted, with its defaults in the object arguments.
         </p>
-        <ul>
-          <li>
-            In the example, the grey <strong>panel</strong> holds the pattern:
-            the boxes to lift into your own patch.
-          </li>
-          <li>
-            The left margin names the other zones: <em>try it</em> for the
-            controls, <em>listen</em> or <em>watch</em> for the results.
-          </li>
-          <li>
-            Where there is sound, <strong>numbered circles</strong> give the
-            order to act in, and 1 is the audio.
-          </li>
-          <li>
-            Coloured <code>send</code>/<code>receive</code> boxes: both ends of
-            a bus share a colour. A blue <code>p</code> box named after another
-            snippet holds that snippet's pattern.
-          </li>
-        </ul>
 
         <!-- ============================================================ -->
         <h3 id="bernoulli-gate">Bernoulli gate</h3>
@@ -296,92 +273,13 @@ WtHq2Jl7Uq+TbCAR9MyyHU35pDtQBYGYUR0uC9xhlBKjEXcyq+CPngzng
         </div>
         <p>
           The blocked outlet is the useful part: a rejected event can trigger
-          something else. To try it, switch the audio on (1), then the toggle
-          (2): passed bangs ping on the left, blocked ones on the right. Then
-          drag p towards 0.1 or 0.9 and hear the density change.
+          something else.
         </p>
         <h4>Worth knowing</h4>
-        <ul>
-          <li>
-            <code>random 10000</code>, not <code>random 10001</code>. Divided
-            by 10000, the second spans the closed [0, 1]: u can reach 1, and at
-            p = 1 about one bang in 10001 is dropped.
-          </li>
-          <li>
-            p goes into the cold right inlet of <code>&lt;</code>: changing it
-            never fires the gate.
-          </li>
-        </ul>
-
-        <!-- ============================================================ -->
-        <h3 id="birandf">Bipolar random float</h3>
         <p>
-          A uniform random float between −range and +range, with one number
-          setting both ends: a random offset around a value, such as jitter on
-          a time interval.
+          p goes into the cold right inlet of <code>&lt;</code>: changing it
+          never fires the gate.
         </p>
-        <figure class="shot">
-          <a href="img/birandf.png" data-zoom-width="1037" data-zoom-alt="The whole bipolar random float example in Max, running: ten bars above and below zero" aria-label="Enlarge: The whole bipolar random float example in Max, running: ten bars above and below zero">
-            <img src="img/birandf.panel.png" width="644" height="279" style="max-width: 429px" alt="The bipolar random float pattern in Max: random 100000 into scale 0. 99999. -1. 1., with t f f and !- 0. setting the low end" loading="lazy" />
-          </a>
-        </figure>
-        <div class="patch">
-          <button class="patch-copy" type="button">Copy patch</button>
-          <span class="patch-hint">then in Max: File &gt; New From Clipboard</span>
-          <pre hidden><code>----------begin_max5_patcher----------
-1397.3ocyZ00jihBE887qf0W2NYU7iX5p1W1+FasUWjHIM8nfEfo+Xp7eeQh
-Ifo0nzsIUmplYvqJbOmKbuGv42y.dqYugEdOB92Y.vuU+QaQcsts5Bzlesiy
-pnYJaAOzXb2FVNi27Vpe9Khie3TyDSKiwfTcq+6TOv3YXtcWpM3b2lzpWI0N
-o2FFGOuDQw4dM1KPusIGIpgoW6avxvJi9MWRqJHzbrTX4XJarJYiwSOXIRt4
-YBc2Sb7FoweWFun4I.AQl1gq7M1SfK7a4zZxEW64ZvbP8WGdn6fwQ7wV+x7f
-ztvFE+p5ldcfFXWn4DDOZQ9dI1.Eus4Ljzqkm1CpCCSLPcoApvUKNEnfWBZI
-9s5dv6OlqBhdNf6ktg6Nihvgw8CtyB9FjGFYZGalGzKKHAaAacgERt0Qemgb
-juaP9EFgBftf4nIHxOwXNzZcc.bXPWxwkXZFPfkJGUgCWvevDDyu5L+yS5GE
-QXkSKL0DvWFMLM7Q9BgjiQEf.eWX.+tXfhpbIQjSpKmLII.5kF3nBrDyeBSQ
-qywCWMvhghrpL.iCspRDbAGolZHjuq69SttfrihyZY3C888Gh61xnxsnM1cV
-soSu+4PUCIKIJ5nKNdCqn.SkdSTYx.qxjllQIqLbTXOSc9GRIKGwAbDMiU.z
-omeDTQIaY7BvZr7ULlBlqt8NLP8Lf+T2zkRLv6ACDXk4H1j4HNvPA98PAqU.
-BPnNfnv6.hfJWOnKDkLLhNFsbBRQ+HJ.ZqqK0zdU3v4.al.G3W+yAfG+SU+C
-LL3rDcaxHIYAz25GbpECk7yQIrMG.gw2TkvNJDN4luB.ZK8eLR.EaP4XEnAq
-p+s.LOXAHvEJH8NjWKzFIKM40hFQl58n7J7HwCkIwyyYudORUmZRUCgKsjvF
-OLlTtHnVB6eC7AyA5L2iDgevn34aTxO3rbw8Ukgk5qvQfQI+c.4reTa8ZmKQ
-WMOqpabTSFtfMmWQ6hUjrc6Lpx9d6vgPkSnnVaMsQsZ9Uv97bz5tOwloddAz
-BBVy9WAGdlgPh3RveADRV4i.DPuBGf2iUyXfw9fBgmCnVw7b1st5UsbQmEy3
-aBsIiPLiFH0Df2v6HgWfjV0irmDnSlzAcnJ.qv646PnjB0kp.8B+ocGecwUe
-ZARfC5fr3wX+94QAZON6IjTxIqqjXSKwYlqoZBaqwhs2o3DIAkabCSNnyCSW
-uvmfUqGRw66np1mEo60wCUvxZNF0vNtq3YFWNXezDPZb3C5+4PC4rGwa+9tj
-Wo9EtaYVfoIl8.4uz5bhF4df9VKeNp1XvkO2ykJiuVRqSLsqUJNDz0Dw8qbh
-8A8GYpgjLBAhxmw.WDIpkPo7rxJ4XTPcZXds1yuAxprCZCMG+dnf53gJN5Hu
-cTP8HR0Z1iQCwjwUKsOjTKsF9ccpHtnbPe5weIjlQDk4n2AaY4Js7BPsMcxm
-GOcrYRFnUo3uKKDAsmlXoxJFdMVXld9iWNgdw2mTOL0lMTSFVHITjjvnVIqr
-OnHvEUbYU7M1I19jfLP+QEmbfyewpK7fBRVISIHWXU+Hx5Lzr1nRj0wozm8P
-qiaHz2bdCZ6sF3Se4U+qREsJUOQTQb2LwkeJ36iC0a.+5dw4MoMYyOBbY7sK
-xOYdf+H8fNc266nGM5ES1KBhRL4aWcg4IBEQtfhjolCSbYzWN0id5WZzClZr
-GLhQOchw9RGfdzDO1tDziuU3NZvhZooKNswPXfktmklMK0q83Tic69o1tCfN
-XhAc3vicxTWppqL+WyA5cUditJTY4dLWbbjpGdk.xWzRzW8vriGyh9J81A83
-38jlm8nADWI0Spz4Uw0aM+sjiSu0+WphSqH0EzmogqmVVZ8d3EkG+XzZcsyN
-7+rFNAzE
------------end_max5_patcher-----------
-</code></pre>
-        </div>
-        <p>
-          <code>!-</code> is the reversed minus: <code>!- 0.</code> computes
-          0 − range from a single input, so the range sets both ends of
-          <code>scale</code>'s output. In the whole example, the toggle draws a
-          value every 250 ms and the bars hold the last ten, above and below
-          zero; change the range and the display follows it.
-        </p>
-        <h4>Worth knowing</h4>
-        <ul>
-          <li>
-            <code>scale</code> has six inlets; the output range sits in inlets
-            3 and 4, both cold. Setting the range draws nothing.
-          </li>
-          <li>
-            Here the interval is closed on purpose: 0 maps to −range and 99999
-            to +range, so both ends are reachable.
-          </li>
-        </ul>
 
         <!-- ============================================================ -->
         <h3 id="normalize">Normalise</h3>
@@ -499,15 +397,6 @@ o+KSpvaPmNGFRptqp+a10oR5g292vwDPL
           middle inlet, which adds <a href="#pattern-set">without output</a>,
           then bangs <code>accum</code> to output the total.
         </p>
-        <h4>Worth knowing</h4>
-        <ul>
-          <li>
-            To save it as an abstraction, pick a name no built-in object has:
-            a box typed <code>accum</code> loads Max's own, whatever file sits
-            on the search path.
-          </li>
-        </ul>
-
         <!-- ============================================================ -->
         <h3 id="weighted-draw">Weighted draw</h3>
         <p>
@@ -617,14 +506,6 @@ BNSgn1Qgl4c+3+GLRcwI
           <code>vexpr $f1 &lt;= $f2 @scalarmode 1</code> compares the whole
           list with u and returns 0s and 1s; <code>zl.sum</code> counts the 1s.
         </p>
-        <p>
-          In the example, pick the weights with one of the three lists, then
-          start the toggle or click the button. <code>p distribution</code> is
-          the example's helper: it counts the draws per index and graphs their
-          shares, which tend to the normalised weights. In its capture, after
-          about 300 draws with <code>1 2 3 4</code>, the four bars rise in
-          that proportion.
-        </p>
         <h4>Worth knowing</h4>
         <ul>
           <li>
@@ -633,15 +514,6 @@ BNSgn1Qgl4c+3+GLRcwI
             is 0, about once in 10000 draws. With <code>&lt;=</code> and u in
             [0, 1), a zero weight is never drawn.
           </li>
-          <li>
-            Each draw normalises and cumulates the list again. For many draws
-            from fixed weights, cumulate once and store the result.
-          </li>
-          <li>
-            The counts live in a message box inside
-            <code>p distribution</code>, and Max saves a message box's current
-            content. Click <code>set 0 0 0 0</code> before saving the patch.
-          </li>
         </ul>
 
         <!-- ============================================================ -->
@@ -649,8 +521,9 @@ BNSgn1Qgl4c+3+GLRcwI
         <p>
           A Poisson-like count that is never zero, for things that must happen
           at least once, like the number of ticks before a switch in the
-          <a href="#fishy-metro">fishy metro</a>. You set λ, the machine draws
-          the count.
+          <a href="#fishy-metro">fishy metro</a>. λ is the mean of the plain
+          Poisson distribution, the average count if zero were allowed: you
+          set λ, the machine draws the count.
         </p>
         <figure class="shot">
           <a href="img/positive-poisson.png" data-zoom-width="1566" data-zoom-alt="The whole positive Poisson example in Max" aria-label="Enlarge: The whole positive Poisson example in Max">
@@ -740,7 +613,11 @@ ZnotiMDVSg4I8UDTcRNsaF9yRPeIEu44+GrX4MpA
             The <code>clip</code> keeps λ above 0, where the first
             <code>expr</code> would divide 0 by 0, and far below 745, where
             e<sup>−λ</sup> underflows and the loop would run all 10000 passes
-            without an output. A draw costs about λ passes.
+            without an output.
+          </li>
+          <li>
+            The algorithm suits low λ: a draw costs about λ passes of the
+            loop.
           </li>
           <li>
             The mean is λ / (1 − e<sup>−λ</sup>): 5.03 at λ = 5. It differs
@@ -885,10 +762,6 @@ qKOlWubnd2qwTUcBUkmdLoYChuByVTmQHUqaphCMIQQcxj7o+3+C0W+ix
           new count with its λ; on every tick, the "delay logic" panel counts
           one down and starts the <code>delay</code> with the right interval.
         </p>
-        <p>
-          To try it, switch the audio on (1) and the clock (2). Ticks ping at
-          880 Hz on the interval and 440 Hz on the multiplied one.
-        </p>
         <h4>Worth knowing</h4>
         <ul>
           <li>
@@ -905,8 +778,9 @@ qKOlWubnd2qwTUcBUkmdLoYChuByVTmQHUqaphCMIQQcxj7o+3+C0W+ix
             runs; the next tick is on time, so the clock does not drift.
           </li>
           <li>
-            Its six <a href="#pattern-buses"><code>#0-</code> buses</a> make
-            two copies in one patcher drive each other.
+            The <a href="#pattern-buses"><code>#0-</code> notation</a> in
+            its six bus names gives each instance of an abstraction its own
+            buses.
           </li>
         </ul>
 
@@ -915,9 +789,7 @@ qKOlWubnd2qwTUcBUkmdLoYChuByVTmQHUqaphCMIQQcxj7o+3+C0W+ix
         <p>
           One control that shows both where a value is going and where it is,
           for parameters that glide: you see the target you set and the value
-          on its way there. In the comment I left in the patch: "two superposed
-          [live.dials]. You turn the bottom one (yellow); the top one (blue)
-          ignores the mouse and shows the glided value."
+          on its way there.
         </p>
         <figure class="shot">
           <a href="img/glider-dial.png" data-zoom-width="890" data-zoom-alt="The whole glider dial example in Max, mid-glide" aria-label="Enlarge: The whole glider dial example in Max, mid-glide">
@@ -986,17 +858,14 @@ RUrKU+AJvEWT7.orsjaoB.qi5SppxUE2Cdal5SpcXvoj7.s8baDfKgBtEP01
           value, 50, and yellow from there to the target, 127, with the Glide
           dial at 6 s.
         </p>
-        <p>
-          To try it: audio on (1), play the loop (2), click a glide time
-          (<code>1000</code> or <code>4000</code>), then <code>0</code> or
-          <code>127</code> for the target (3). The glided value is the gain of
-          the loop.
-        </p>
         <h4>Worth knowing</h4>
         <ul>
           <li>
             The overlap is the trick and the trap: in an unlocked patch,
-            dragging moves only one dial. Select both to move them.
+            dragging moves only one dial. Drag-select both to move them. To
+            edit the bottom <code>live.dial</code>, right-click the top one
+            and choose Send to Back; do it again afterwards to restore the
+            layout.
           </li>
           <li>
             The glide time starts at 0 ms, so the two dials move together until
@@ -1088,8 +957,9 @@ FE0POaa7OzolWWiV4zRdwQ+pmwYOjV+rUcDyS1jJXIh8b8wA6I+JJp92yg77
           query: <code>getcell</code> asks, and the answer reaches the value
           dial through <code>set $1</code>, so a
           <a href="#pattern-set">read never writes</a>. The store is written
-          from the <code>matrixctrl</code>'s own output, so a click on the grid
-          counts as well. The cursor is a <code>nodes</code> point laid over
+          from the <code>matrixctrl</code>'s own output, so a value changed on
+          the grid itself is stored like one written from the dial: both
+          work. The cursor is a <code>nodes</code> point laid over
           the grid at the cell centre (i + 0.5) / n, set to ignore clicks: a
           pure display.
         </p>
@@ -1111,90 +981,81 @@ FE0POaa7OzolWWiV4zRdwQ+pmwYOjV+rUcDyS1jJXIh8b8wA6I+JJp92yg77
             <code>expr</code>s, the <code>jit.matrix</code> and the
             <code>matrixctrl</code>. Change them together.
           </li>
-          <li>
-            Two copies in one patcher: rename the
-            <a href="#pattern-buses"><code>#0-</code> buses</a> in one.
-          </li>
         </ul>
 
         <!-- ============================================================ -->
         <h3 id="vst-debounce">VST debounce</h3>
         <p>
-          The note in my original patch: "Some VSTs don't make the last update
-          in valuemode 2". A <code>live.dial</code> controlled by the
+          In <code>valuemode 2</code>, some VST plug-ins leave out the last
+          update of a move. A <code>live.dial</code> controlled by the
           <a href="#virtualisation">virtualisation</a> then ends up a bit off.
           This re-asks the plug-in for the parameter 100 ms after a burst of
           changes stops.
         </p>
         <figure class="shot">
           <a href="img/vst-debounce.png" data-zoom-width="1544" data-zoom-alt="The whole VST debounce example in Max: the debounce on the panel, and at the top right the last messages a vst~ would receive" aria-label="Enlarge: The whole VST debounce example in Max: the debounce on the panel, and at the top right the last messages a vst~ would receive">
-            <img src="img/vst-debounce.panel.png" width="778" height="463" style="max-width: 519px" alt="The VST debounce pattern in Max: t b l, delay 100, v lastVstCommand, unjoin 2, prepend get and s toVst in a column" loading="lazy" />
+            <img src="img/vst-debounce.panel.png" width="778" height="463" style="max-width: 519px" alt="The VST debounce pattern in Max: t b l, delay 100, v #0-lastVstCommand, unjoin 2, prepend get and s toVst in a column" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
           <button class="patch-copy" type="button">Copy patch</button>
           <span class="patch-hint">then in Max: File &gt; New From Clipboard</span>
           <pre hidden><code>----------begin_max5_patcher----------
-1919.3ocya0ziZiCF997qvhSsR.JeQHL6oU64sW1U8xpUUNIFHyDhircXloq
-59aescBXGv.wIA5VoVYbRr86ied+zt+ySfIw32QzIOC9qm.f+g+WYO7eKaCl
-jkxaOIASPyJgEn7ISq6eG78jbHU7kSZ8fhpcYE4Hl3Itp9vUrlNcZ5rDxR1l
-Ur4aDTBqYAv+yxEyadCvBWmisCVo52Kh2V17uaFq3MI3bLQMJNyWrX5glgpV
-pNciZOBXRJhnslq6v5gMr0nRvUEoHADFd.2voHMPHFl75F4aIlZQe+f+O+X5
-01LXYbnzz9PBd2NTAar1IbUHtVyPu.0Fg+I6CLz6hAXxW+i+Djhh4xUB5Y.j
-9J.BJgD3NDCQ.vMvrBfqiCXGE.WK6BDWQnL.dMHYKrXChBnLbIc9AgYMtfsF
-lfzjEQWzruK6JndgbavCG+xLOSfWA5M9y5L14ccrakh4tvSCGcbUfm2IfW8f
-y9nDoFGNAoXSyhBLYhQvlAhA4S5t36+.3NdAlA.OMUZOmKvdxJdF7EvdXdEZ
-JfsEAxy3TiOvU.JpHEvvf8T1+ZgDGX2FtmIA1s6a3KUsW50m8ainRJJG9gPq
-wBAewHvz6tfGpawPeitSRtYodOfurYekx9MNAExMSdYK9NGMBuvMxPa2Cqht
-iegi.942c7KTussv2zyZXDPqJdAys95YAKZ4CkEszQwhhVLJjnRBpTX4XChY
-gXG8fsSpK3g921LIeRdVHRfuzQg563BzrDtWSBNm1Ag6nCFxGfr6QXEZw54u
-35B70BDyTSKU1SQ6vy3RgQld0tXdngiejA5g55zW08ycXbLPqugJfw45gLwW
-5Y63RoZShB2iR+FjwHYwULjpE8HDwMBKbEiWq5QeR3CIKClqVa7MylFMqHSu
-9YqsVuTNtXSAucc1EM8NwvKxCmtIhZeCOktESXcZbZP2ZfWxWZXLRomb9XXG
-sZVNL1btSWPkSErrkruao7Eno8sTyasqA0OKjQNCwjzsluQpTpFppiandjzO
-LkGmyUdl6nD1l9b6ZFHGvKq4DRsPvmbl494mAoD3FtQYvZdzQf03iYPMZNl7
-bzvZMlRzpgwTJgud6vITpAuB74v8cHJcWMVypf9ElQ2D6BLCMSF89AwHOq.k
-vSNloIFcf.ffIaAI0wACHHJCRXTYBRxQ+YIeHi+..lm28z1YXKyiBRuOY3oE
-thuipe+.6HHRjZuMQlzHTGQkOAABa0fM43XXtHUweG99muGxrdxNdAd8VoPJ
-y0Akagf+JBURAeoN836kyhVhqVtItQ82aQbEcFO68YT2taEfywwe89vb0qGQ
-vUR1vP5lAKUgcpk5oi2.h.MYWp0tEDLfF5O84CEGAHTFxJ3+p17Pco3FKDz2
-QuhNZb+EKGLwfzcdA4x7Bmd3bHz2Xn4A9CJGzGDyQ.c1xb9.WQpYKavbmFaQ
-DtSCbAnAWAeJGslAjX5nYBMbkw.P87FXXE77fmQ3qBjEzGwqKqIPWit3FwmF
-oYLw0S28XuqkSuvg0b4dqIbfmWGCWLV0rok3pGCdPql8olmlhB2RPvVkAInI
-CcRZx7Bzh9P4iBzwIOigU2a2nd+zbi1pPF+ewKpLZJwoDLvPsabbREwRJrP9
-7ImSEORaNCQvVP0kf6BQaevy7codgAiST2RUlsynerq6bIFl+5w37wxVhtu2
-gY5rGR9kh81rn+8745evPcZzRx0Jvg84jNc.PfHeBqf.ZdVBhy4uGvfdP4OV
-XXcUwEtiClABwAS19aFSEg1oX+.TDnJmdcn1LMGpB+i.N2EwW6bTi7d.heBJ
-274h7RFat3gw43jiUuJQbHJJAhfeS9SG0ieKKksUz2JG0KsEksYqPhcW1z4V
-ZBAmmqY7e+Y8HtqCGJB8uRxTUaU+RPbDits1Xv0vNAq1vwIZ9bE6vFotyI2U
-ZA.szqWdprMzt21BY044vWinr8nzo.NmFQkkKix3N2ATFAA2Iu+IM4RKqsRw
-AO7iV9OZ3RPjFFE4LrDf1NSD6yDKql3NDkB2f.v5PYpcpOETVIx6CrlvYWBL
-4vkv3WjsjfFmoCfDD3UTISVsg0nTf35LMdWDLMDwWu.a5H3YH0SRloLtu1Wq
-M4zH5VAeTdBvI5Le8aGT80w5HOOkSWxJfrLdBTs+fCWxBPayR6xRK4wIvnZG
-fQj67Cg6F5nrnuZU6tu3lu0xfSGkgfS9fAL2A1N2KFu4dgsyc33M2g1N2KGm
-49jittSS+ImDyXrBTm.XuVAtCeEbt7bysfKnmb7tf9.WNmUX7Krlbtr4EMyH
-tqhzBi7j9GDTeZcZ69t8oknydALzWSRbTULLx8j9GNY5FK1aHl5UfaDLsrrW
-DIuwYAz+Mb8ZJbOzvtx3e0UkV56igkOiCXWVGZIcONqCCCns3g6PzI87Uwzr
-TOStKzuan5fDW5FnzgCcm+yDPZkR+8g4dso35pTGyEYb3LmOdcYUnmpL3Bgf
-CKK2iHz5uWrJ3Yk7hr5uql9T88oQ9KYBpSHn8YMuacGPBOq.FOkfJhLs22Cq
-irT9egBRQUV8lfPpmHy0QjeLsr9+i.xzjd5G+GLuulzN
+1937.3ocya0ziZiCF997qvh8RqDfxWDBzSq16ykcUurZUkIw.YlPbjsgYlV0
+8299Zm.1ABPLIP2J0JiShsee7y6m18GOgFrf9NgOXN5ueBg9A7WUOvuUsQCR
+Sf1ChoLxnBbNIavvx92feONCyke4fZOHe6lz7LhP9DWcezshpNcp5r.KhWml
+u5aLRrnZA.+Y5jwUuAZhqyg1Ayz86EAsUM+mpwZwpXZFkoGEmwSlLbeyPcKc
+mtQ0GAJKgvLVykcX8vFVaTYzs4IDIDFtG2nIDCPXAN90Up2RN0x99I7O+b3k
+1LDo.T1z9PLcyFRtnu1Ib0HtQyPu.8Fg+Q6CBx6xAXvW+y+BkPV.xULYNBye
+EgQEXFdCQPXH7JbZNx0wAsgivKUcgVrkwEH5RT7Zb9JBGwEzB938ByRZtXIN
+lXHKxt3oeW0UP4B45fGcwKi7ZB7xIuAOq0Xm2kwtYZl6DOCbzwUCddGAdkCt
+3iBhdb.BR9ppEEZvfFAaAZAJaP6Ee+G.2wKnY.vyPk1y4Lrmz74nmQ6vYaIC
+Qh0DTVJPM9ftEwI4IHAEsiK9WKj3.61v8ZRfca+F9Tc6od2x9cinRBIC+gTq
+wBAeROvzaufGZZwv2wRIuYodG52bFAqbwW4h+.3nXvR44M56bvN7D2nFZ6te
+gzdHLrGfP+1CgglssEAGdRiFwzs4uPACvdVPjl9PIRSczDonI8BOpfQJjFOV
+QDVH1QOXSklBdn+0sTBSxboHgdtkB02o4jQwfiSFMi2Bg6fOF1Gnz6QjEFg6
+4O4xB7khEqolVprmP1PGARQiL8saV.QG1+AGXFsqysptepOiCwZ8MRNdQlYT
+SvROcCHk5MINdGI4aXgfktXqfnawO.QfcXo2X5RcOlSBLjhTbldsAalUMpVQ
+M85mr1p8RYz7U4P6xDLp5cPCuHDQcUP09M7T9ZJSzpwoBcKAdEeohwnjd1oi
+gczJvI1hlSe5Lpb53ksj8cMku.CsuoZG1ttMn9YgLBLjljtkvFoVopqpNtgl
+AS+vTdbNU4YriVXq5yssIgrGurlSnzBQexYj6mmiRX3UfQYzRH5HzR5gjn5M
+GSdNFXsASIZV2XJE3Wud3DZ0fWQ9.beGBT20f0LK31BynchcNUPFoBfeuXjk
+lShg7iEFhQKH.Db7ZTbYbvHFgKvLAWkijZzmq3CovCPTH06g0SxVkJEleeRx
+yHbEeGc+9A1QPTH0tNhR6Ez8H0WjIQfdkPJJwJosbTAKcGVPjoSpP0zb.MAP
+SVCBbNBufKX3XQJM+dfWgNQ8GdUFPuE1QJghmKyt9d4nol3ZjWiazs6oYwV9
+HH4+Qb21aAA1yoe89v5MKmQvERTogTUClpCY0HsUGuND8Z7lDqcoHY.UpI74
+6qsBRZdIMG9UookxJ40WHnuiYAgLpPxjoclXvZOufcddgyM3XIzuwv5C76T9
+qOHliD5rk47AcKqjsrhBNbVSXfCGZNpBWQeJirTfTX5m6KpS3rFCd0yqigj.
+4POhAqBhEzG4qqpmPaiL4Jw1FYXLw0yz05MWGnaBGVBx85lvAHmPgEdCcsPb
+MieOnVyaojoMEAukffsJCJPSE1kxj4YnE2BkOJvDm7ZLj7a1Mp2uL2n0JBx+
+W7hphlRdHCcM.zRGmbYblRKjyO5XtfnzAFhjsPJKe2YhTeum46RsFC5mH1Up
+LqGw+XS64RBJ75KnY8ksDSeucyz4MH4mK16lE8umM17C5pSiZRtQwQrOe1gc
+.Bj4SXEDvyRgLsbctGvfYP4OVXX417ybEIZFHjmqY8uoOUDpmd9CPQfqc50h
+55TcfLvGgbtKhuwwvF48.D+XRVymoxKohwxGtHiFenxWwxCfQKPL5ape5ne7
+aoIh0x9l4neo0jzUqkRr6zpNWyiYzrLCi+6NoG4UkXeAr+cVptRsl2ghCXz0
+0FCtD1IY0MbTjMeljsXizz4j6Li.fl5cSdprMzt2ViEk44.qQR5NRxPDvoIb
+Uo13Bv4NhKXD7F00WoJWZUsUx26gu2x+w.WBhLvnHmtk.z5QxXeFXYkH2P3b
+7JBBWFJSoS8gnhsx79PKY.6RhI6uCGeQ0RAZ.SGgYDzqjBgpZCKIIH4sgp+t
+GYFHhug9uiIBdBR8jhYph6q9shSMMxt0vGGR.N1j4ad4hJuMWG34I.cIMGqJ
+mX8OX+cz.U2rzlzjBHNAA23vOhbGO4P8C0VzmMqd2mcy2ZYvokxPvQePGl6.
+am6I82bOw14Nr+l6Pam6o8ybezwd2po+nSwoOVA5SO7lVAtceEbp7b0sfynm
+b3pj9.WNmTX7yrlbNu4ECyHtyhLBi7n96DTebcZa+t8wknydALz2PRbzULLx
+8n96NY5JK1qHllUfqGLsL8lHRd8yB312vMqov8PC6Bi+EWUFou2GV9Zb.ay5
+vHo69Yczv.ZKd31EcROecLMSMyj6L86FpOHwotAZc3P2w+JAjZozeeXtWZJt
+rJ0gbQ5GNyoiWaVEloJiNSH33hhcDFu76kqBHqjWTU+c1vmJuKNpeoRPc.ir
+Ks5cK6.yfrBDPJAaYpzdeOrLxR0+CLX4aSK2DjR8.UtNx7i4Ek+WLPklzS+7
++.XdZ6HG
 -----------end_max5_patcher-----------
 </code></pre>
         </div>
         <p>
-          A debounce in three objects: every command restarts the same
-          <code>delay 100</code>, so it fires once, after the last one. Then
-          <code>v lastVstCommand</code> gives back the last command, and
-          <code>unjoin 2</code> keeps its parameter number for
-          <code>get</code>.
+          The trick is the <code>delay</code>: every command restarts it, so
+          it fires once, 100 ms after the last one, where a
+          <code>pipe</code> would let every command through.
         </p>
         <p>
           The example has no <code>vst~</code>: <code>r toVst</code> stands
-          where it would go, above the last 10 messages it would receive. Drag
-          the value box fast: a stream of commands, then a single
-          <code>get</code>. The <code>3 0.0000</code> and <code>get 3</code>
-          in the capture of the whole example come from the initial value sent when the file loads;
-          a pasted copy starts empty.
+          where it would go, above the last 10 messages it would receive.
         </p>
         <h4>Worth knowing</h4>
         <ul>
@@ -1204,9 +1065,11 @@ irT9egBRQUV8lfPpmHy0QjeLsr9+i.xzjd5G+GLuulzN
             <code>vst~</code>.
           </li>
           <li>
-            <code>v lastVstCommand</code> and <code>toVst</code> are
-            <a href="#pattern-buses">global names</a>. Inside an abstraction,
-            name the <code>v</code> with <code>#0-</code>.
+            The <a href="#pattern-buses"><code>#0-</code></a> in
+            <code>v #0-lastVstCommand</code> gives each instance of an
+            abstraction its own variable, so one debounce per plug-in can
+            run side by side. <code>toVst</code> is a global name: give each
+            plug-in its own.
           </li>
         </ul>
 
