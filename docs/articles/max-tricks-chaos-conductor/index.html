@@ -3,24 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
     <meta
       name="description"
-      content="Max/MSP patching tricks and patterns from the Chaos Conductor, each one a patch to copy into Max and try."
+      content="Ten Max/MSP patches to copy and paste: Bernoulli gate, weighted random draw, Poisson timing, VST parameter debounce, and MIDI knobs re-pointed with pattr."
     />
     <link rel="stylesheet" href="../../css/style.css" />
-    <title>Max Tricks from the Chaos Conductor - Noise Wrangler</title>
+    <title>
+      Max/MSP Tricks for Chance and Control: Ten Patches from the Chaos Conductor - Noise
+      Wrangler
+    </title>
     <meta
       property="og:title"
-      content="Max Tricks from the Chaos Conductor - Noise Wrangler"
+      content="Max/MSP Tricks for Chance and Control: Ten Patches from the Chaos Conductor - Noise Wrangler"
     />
     <meta
       property="og:description"
-      content="Max/MSP patching tricks and patterns from the instrument I perform with. Copy a patch, paste it into Max, try it."
+      content="Ten Max/MSP patching tricks from the instrument I perform with: probability, random timing, and knobs re-pointed mid-performance. Copy a patch, paste it into Max, try it."
     />
     <meta
       property="og:image"
-      content="https://noisewrangler.art/articles/max-tricks-chaos-conductor/img/chaos-conductor-interface.png"
+      content="https://noisewrangler.art/media/max-tricks-chaos-conductor-square.png"
     />
     <meta
       property="og:url"
@@ -30,7 +32,7 @@
     <meta property="og:site_name" content="Noise Wrangler" />
     <meta
       property="article:published_time"
-      content="[JP: publication date, e.g. 2027-01-15T12:00:00.000Z]"
+      content="2026-12-20T12:00:00.000Z"
     />
     <style>
       .article-content code { overflow-wrap: anywhere; }
@@ -101,7 +103,10 @@
     </header>
 
     <article>
-      <h2>Max Tricks from the Chaos Conductor</h2>
+      <h2>
+        Max/MSP Tricks for Chance and Control: Ten Patches from the Chaos
+        Conductor
+      </h2>
 
       <div class="article-content">
         <p>
@@ -1078,354 +1083,462 @@ Ks5cK6.yfrBDPJAaYpzdeOrLxR0+CLX4aSK2DjR8.UtNx7i4Ek+WLPklzS+7
         <p>
           Virtualisation points a small control surface at different parts of
           the instrument during the performance: the choice of what the knobs
-          control is itself made from the controller. This example is one
-          surface (a knob and the logic that points it) and two targets, a
-          filter and an echo on a drum loop. The targets announce themselves,
-          and the knob takes their name.
+          control can itself be made from the controller. This example has
+          two knobs and two targets on a drum loop: a filter made of Max
+          objects, and an echo inside a plug-in. Each target says where it is
+          and what its parameters are called, and the knobs take those names.
         </p>
         <p>
-          When you re-point it, the on-screen knob takes the value of its new
-          target, so the next move starts from where the target is: the
-          target never jumps, with no takeover mode or dead zone. A hardware
-          knob is another matter; see the last point of
+          When you re-point them, the on-screen knobs take the values of
+          their new target, so the next move starts from where the target is:
+          the target never jumps, with no takeover mode or dead zone. A
+          hardware knob is another matter; see the last point of
           <a href="#virtualisation-use">Using it in your own patch</a>.
         </p>
         <figure class="shot">
-          <a href="img/virtualisation.png" data-zoom-width="1428" data-zoom-alt="The whole virtualisation example in Max: the controls at the top, the surface and readout panels below" aria-label="Enlarge: The whole virtualisation example in Max: the controls at the top, the surface and readout panels below">
-            <img src="img/virtualisation.panel.png" width="1253" height="937" style="max-width: 835px" alt="The virtualisation pattern in Max: two panels, the virtual surface above and the virtual readout below" loading="lazy" />
+          <a href="img/virtualisation.png" data-zoom-width="1169" data-zoom-alt="The whole virtualisation example in Max: the controls at the top, the surface and display panels below" aria-label="Enlarge: The whole virtualisation example in Max: the controls at the top, the surface and display panels below">
+            <img src="img/virtualisation.panel.png" width="1105" height="1024" style="max-width: 737px" alt="The virtualisation pattern in Max: two panels, the surface above and the display below" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
           <button class="patch-copy" type="button">Copy patch</button>
           <span class="patch-hint">then in Max: File &gt; New From Clipboard</span>
           <pre hidden><code>----------begin_max5_patcher----------
-6185.3oc6cs0jiaak9c+q.kxlJ161cuDf20rUJmIujphKuYW6xurw0TTRPcS
-OTjJjTyziSMyu8E.71AP7FnnTqNVNkioHYKhyGN2vAmOp+4WgVrJ4YZ1hkn+
-uuBg9mr+UbF1mEGy9Pv52+XZxg3Mryguq7jOtNIJIs7uh8OFOXaeW0gNMG0b
-Rrm3net5aHIcCME9UJNg1esNReqg7A4h0Ioz62GDSitO6P51f0zEkWeWvyqi
-Bx3h6BwMTegjMT1IMJ+X7gcgwQz7Lv.jctjC4kmr5F2Gju9ov3GeWJccdy31
-09gx6.YQLpOFica9fks6CFRidAJS4hfPp9L6+6y28uhyJozfMLr7EbVwymz9
-rho+oLqb7DfQMlXi8Z4XrxSq.qRV8K2aSZCehoejcwEsfHFsgHUvTwYx+zdZ
-yfawBombGflj9qcywNV0GRHJBQN8Y92vhTzlvfnuKXEaJ8xhcX8vtonMQraT
-mvDL.YbFFYxz.YZDKKu1DqczrrfGosIWjyiNA1oQzM8.JB9OXOjjSzQdsuNj
-WeiIKtXMD2VUZWmraGMNetzZwdfHPlMGa6zbL2huUg4mBSyODDgJiptDkDSQ
-uONY0cHtKcT9SLmkO9DJf8wUb2lH1nHO8NzGSCyyownUeBksNMbe9CZ.KjYv
-V1rOcfvZ3U93UAwOpq9gEvzvxweXOA4nP1+akF3gYkTGEFSWyfY92i04W0wz
-pQzrA96vdMm2oSwLH8QZNh87VQSe.8+F93S4n7DTDca9RlhCEkDwTfJtqjsa
-QAwaDmNh6ijoOkQyeC56QY4rzH1vOJI9NwMEly9OwLXXMMi8gLZzVcztrzS6
-ReOLbMpwnDYaYzJ7BLR6TIJTCA1dFLmNcWpRRKHRJAiGQzy8oLTcK52GV5NA
-kQYZBAqyC+.EYnAX3bU.F9sOyOCXAdJ4cgs7qy1xxibmZ9Xcm2k6UQJqdVs6
-OlmZ+vortKXcZxOEDcfsp3wqH4MCtQH8J42MYHvGrtG6Q.ArmOEEGrSK.veF
-rjNS.fMAH0FiHl7g38r0WixP5..XiqBeIRBNXgsXWyw6LYUX7FVv4ee1xkBy
-gI4FwowyAAb3fNQvWfEu4Z.VuFHBq+X73JR48GEopni9A4pP+.aX1gBBnjHc
-J66So64gWd29fTlChbZ56xdJIMm6sPGrv7bmSei2hI61vw.l4UOVOrjS4YkB
-08sLMMbM7bbvVLCOS45gkE7A5l2wDU1i9c7EHEth4wMqFn3itJzkFGrJBTDL
-301Eree0UEW7ypyV7ubz2FbfO7DiQjA5aCi+PXVH6uCUan8gfTwLH22mgssg
-ggouuNymVWc99fV0iIpWklc1HLp40t43Zh55X4ZX64QLsI9V36l5E5wyXq4t
-GwRz6A9PZliytMJI3nktbjdIdfEMhAUICjHBXsjVdJBbg8QsgQ6lHv4fxygV
-PelMMlkElDyAlhwdkUAWKmkTWxV3ePi.EkD+XkM.2+dELHYvwfctHWOzktXx
-F45UKc0Fujru+6a6KubZns+3Cwr00l+oB7tTnjL3A1uhwtFVtNWIkTz.Tcdo
-D1FQQ1tWGA18hE5QstRiCGraJerqYCN3Nh7VW+TP7iTz8XcJ.B9ZonxRRNXY
-aXtChASJCr12hTVQ+aZU6U+yccfFEH.cW5AqwFYDS++RRXLhf9Vl2xGejllM
-sU+SbbqiPY5Y0Dsx1cv.TDiyep6RPjEDhFyBbPae9uw+doo+fPiQm5PeIpOO
-nTP9FjoUd9xsWcIJ.sILaeTvmP4OEjixCdOMSTT0hhyWTs0+.aYtqChXCkGt
-jqxibcr8lP71zUq0AlNs0ARLu1p4nuiqlNaqp4XU8AXYVoiyVh00UwhfXAnH
-gXOqwr+M5UlHR24vy2bD1ezUXV7RMA.HKdeXuALkr3GcJ4xsLR2oV2y8M1Dr
-OgD+GH27pAmFZKWcaPAKMMfEhg03WYcQQE0Q3caamNIWmUNBBQXCuV6YFSmg
-pbD1wh7fGw0Aa6ZZ56439JpxQ1LA2vvxvUm4Xuyzb7oqzK0fORZ88Mk1SozA
-EMMkuPMcfI+WQlBR.2zsEHvTdMLLZM9x0psfCwQXKnSUTMMdcXKfs80yVnkc
-MPWC.S7UK1HkbzL6mf979jXZrNoLXRdE4pPt6nmrqByWU9Frc39yrv5rjISy
-WG5+ygugonzac0BO1dmuzHZV2hFPk8qH+CRf2I3e3Uj2AeWCg2ASclScdcn9
-OGdGljNu6UK93Ze9xdPLdz.k7dE4YPB2ltmgWS4MXXZK7LXqybp+qCMeIOCV
-NSxyflp6VFm6pPmE9XbcaYzJpPAsuvhsgQzOPSKaegp5PtfoK0b15xjtK3WD
-aDiecEIYiTwYH0mIkx0mD+cMmLHkMYjylINHrCV7riUS0R4ExLM9PHnQCpFF
-BDRzUn64LpbYAtVcU4oVIiP4OXC5pJjU8p5qfEY9nx+mJIVddrSVP199ToPa
-QYpKpPeQIlQBGZswPxtYIo9ORmVehGwdxhssaA3V5h.ksPhxtzp6biJ6yBtn
-K4d.bmv95QsG5D0QvqpYeTESEZV1TG8FUvdUEZeFuYyrU2Pa0M0FtaksOE.4
-hT+tM5ZyK6zKZmtP.9MTGT8Lm3pNIH8Q3FkKU3d0mPyFc11llq6LzwDXRSPj
-zEHRFEHd2LhnXhQeH7vHpnE6wmHNZMMbDeEgiNxe1ydb3HOOMkw0u66kFY4O
-ElUEgEd92H8oe2+izGY4Snby8NKBeFm1LocWyj4IO9XDU6YxQ4VotkzNd9qy
-bbGX5kX0ucg0Qer0A.Ho2BdLchvqyKgCGA6QOIiEUzzWITqqdNcxnQmrKG2t
-PR49Eb7P44I.nJxIkApXEFD8vNQdukML0eB8mYKaa61EyXdJMTtSk1cxTuab
-Yo3MyAFln0Ojq4J7uabJrGwEuoq35CEZ3Rgs6.pj6quYGqrTRLFanD5SIQZe
-iA.K5lvbzpj7mVhJxt36uCwCP0zkeEbuF807F.rjA+HlOA1Piya5u4MET9C8
-ewF0O8G4+mxn.+w6D8L3e6O8i+Ez1zjcHvW.6qsLBHmL2hm2SIY42wl41PQI
-aK4jJCCJ91WhX2JsxP5NT.hWuC9kY2K36cRy1aSR2EvACmVsJpIn2Qy0aiRX
-fyEHeol2n.yWLW0bQguJRzI2TPPW.m+ltEWMM9txiUbD9o3Ear4jVmaevGE8
-bWU+meBHXmq1TkxOmScVPCDNBkV7DAc2dKifkWOKDXnlLriFMTUBp1zwkH4k
-GCuov3vbNpKIKbm2FP2yRCw196aEt5r0GUx5ni+hxVTrrSY57lBEECrm63XV
-L0W6V1+XRsiK6oqKMatkOWe3m6w8TcKGeB1WcVHhybve0DiLUSFPwZfLTved
-jyZb8thPwTDc6V9idJfTE.rTxY..61mlrhdOrSaEqnbC8YEmLPXs.ntToeZY
-qhxG8wFPc5ZR77ctOOLWdY5WRsIkZpXzeEXGTWpvcSwKkGtvg95.z1vHll02
-7.5GepJ6MtBWNhkvWRLpP+KlF8Fwg7szhekpuAVVhIeLFkwKw6CmfQabRN8d
-0vdvj4MuNRlWMZFYrgyZVpdNRzgb2gVeH8Cr+ivWYw66nhXHHQDM1mDnLGTX
-nbXb1d1nKIcILY552kRk8eNZaRTTxG4mZ2o5cPLmxdtG6kPXWnbgR+C3NllD
-SHmmZnWtUbZmbn7DmoxD44zkRX78h28UuPdUTcdp7YaW87pTqmbhnx1mmVsM
-LeIzdba3tbgaBUO0ZtsAQ7lE3KhzM46c0oikunZXpKT0xPUmxWOcLlOs62yF
-6kQqVV6Yj+RcnHZz5oW4tib5ol7SCv1QZQ3WjzhTUBufYEwFqunZXXrkhrqr
-wn1SwIVECtNAfgE69k0zSYe3TAFB1R+EfTlChHuj6PrkIxR4iy5XdFiI6Q7d
-aI5TWwlFa4YCAMWgVcR0IQmRdST8oMNO7ZucqmXRzJaN0P5dUXI+Oi4cMMKW
-x4Z7FwadyxTRYqGfshAli3bJ+doYn3DTTRvF9e82HJlbQRqE0a9wDUOoyplN
-Q0F2q2kZKmZ9QnrRuJwW6Q68pjXHwur7TvF1JiBiCxKZJK3DcKANPcTyqjCo
-qos8mKkbDRO+3Sa.24SDpaEtYeRXbdlpoijuYSe4xt4IG7WbYMgCoEebtgii
-J4sNydGs8DWjQK4TFs3WVUMb6tQao475VDHWZ.2XxFKXV.ZIqEBoW2XCcchq
-iR.eSstN12WItmbVlhqqoFEoi42y0zQakvTyYEEoV0GFQYAeCccKKrRciTxc
-2pq89uRw23pTw27DbzboGqVmvX07BOVcNgwp8Edr5cBiU2Yer14iZDP5.N4s
-tbCVr0oNZceoFr3o.sjomrIK9mT7IKmdaD0Autux0Upk0PWm33za7Sw0GdcH
-RbKpKB34Beixaz16tmte0sT0oNsPGopqLDgaT6JGXCL25aTMotwYtdMH01uk
-G59VPxE9Fo.TwD2dd8xB.rhZO9C75hrX1dGI0RGIH0MB+7cekFcgPGcfvwi7
-Qz5As1TAlC89aZfGUUGEH8hVRCJeQtQ4qaT9p4S2n70MJecixW2n70EixWja
-T95FkutQ4qd697aT95Fkutxn70aQ+X3N5MBecivWyVOh9aQBe81aD9ZFh3di
-vW2H704Tm82HD9pCtbQrO6T4pLahgIx0P73BOWz3puwiFj3hbiDW2Hw07lRo
-sm8MRbMURb8VIRbEinqeJ4FGttwgKzMNbciCWubb3JOXurNUKuZRmqJYLJEK
-1.ZcRbLLN6XUtT8JnrpdWrdqkP.MeQj72LfxJQ1eog4oZ+R5mW2S.iYCwuvy
-z+Tw3O18lxNw5LeQARe6IQVkJf7e+KyAKDyjKDy0NFJCY1Gw+GK8vv+iu7Zm
-Emp8vrsRmm6oYTFdRpsQcyMTwOjkSsN7uVouopB2Eb8Puzz2TMcEkMC6F6M6
-.Xtwdyar27F6Mu7r2TNSFjwoQQsKOEFacwYmHoNwJoKc7kOM9L8BgRmHQc6V
-S4bNudJTcSYlSkoZp7Wnalp0Mnzml2YCVjWAGZBi4tQ0y1fVQ8Aq4ftaY9Fw
-neERL5wZYeibzi75GS9YrVW+F4naMjfomRtbxn1PW21sexQKt9MxQeVGq2HG
-84Yrdibzy+f8F4nG8h1FjbzVCPNZq+kfbz.J8pC4neamji9smD4nMe0RNZXq
-PMRxQyqq+4mZzvl6aVXFs5vd3N4aZzht2myjHE81j37sEr5sZlkeprveUbpZ
-K5RMRXuQ0S8FGVizne0Hv1c.NzCP7EhYG1i+TXZ9gfnvLgKxknjXJ58wIqPb
-Zzxc6Q2vqn8lvsaoorgbo4aFh4V798zTgsX7ZZQ+OUcwf33jCryJ5zlLZzGn
-YOLxejQ+U1H390LPMMIJ6xhc.qNSfAnQGPWd5mPg0iC9YUHsBfUyseXUt2+7
-PPyQ7gAxXWHacgL0EqLtKv2UGx369YFdFH0+.PKHdfsM72y8QDmHqUtzdgwH
-x4Gif6ENrgEOSfDX+PDaEwEv.yGPsBKvwDfDZZ0gDFT0ykYeLjKma3a0RPb1
-GooYK6jJNs9q2rFPSY6BN1eDnmY.yB9FSAbLF3TpdOaNxoTS2NVreURcK4Jw
-t4VCT+grh1qbglXSa.i44GXb.o753X2JH0IvvG2KK6WW9Oi3gYLbp.OxSJ0g
-VtrfSOug2.EhsyEtIeLMvm3MQJ6e2ePKSsOlFlSeg.MOLLsx1M+5DzDC7BTi
-mTPY6LuK4CTziIbhdlTYe98nUepjFauAs9IdK7hxxS1yQ48z.8zw9kj58z3r
-ZnA7F4AX5JF7FGryn+7w3RlX+w.tFBKzylBB.J.Gw9CqiDmmcIbECWhgOfmo
-7pBNn.mF93S47Y7H51ReKMKunXGxAazsvjYJwrMZhRi8Z43tiXK5tjKRPanG
-ZLQxqzXBZyagfuSzJLuD3i4EHoFP+V8pCerN+3CzO7qN7w9htvgyJ7.b.GED
-2jM7ENgOXMzvv1qxxaDoHSCV+DhO7QqB4ckTPYBNLO07EyW6ith63k47Tw2c
-NZ8lxNaJaOuaQWQyB2PqC5yt02SKxCpKl4Hpkx3.6MzcI2yeLRMC34DcckPW
-P4QLFNlm.O3.QTRxdcjvfKl34YzdwXGURLE+RDh95+xu9MKq+gZt3GBlrII2
-qdQjaXdMXmQH2bp6h95cY0R8aEz7Snlqi3xakfrK8jLvgnMnih5tNUU+tAeD
-+FytCI7dvbYHVcC6BA4nen9kQw2yVl3Cn+68E4zsaInFeEjfLi6AHLl6u3Ac
-vsGCZOA+tCiPZC0vi3kJ4wuKI6eCMf5RVinFL.9bLRgeSv51jc5uxtvWFsra
-ngHA3akxgiq7ixC9KlItCHMIS.u6f+FW0oVevgMg7Hfn+SVfusKq8lwOE+E.
-Chqzloy7VFM5hI5XXI8AcdC1ZDElVT29l32LS5pxnoq3FzlnJ+hI4DsRGk8I
-LePa8LO+yM+1kogbu55Ptgu1+vRFCCK30u6sFoXyUUtXp2lVFspd6QFQ3rCo
-w0J2SYEPVtMaECX0PFjAWAj.iR0bmSLNO5Fl310MrsFV2fu3f+5DQOaSvdp3
-fOBIG.8tDkevDlUDHNn631Rkzjc+0WFUqKwlxgM.ayoCPIxdTKtd5JNmJ1bA
-pqmGby3bubPyIZSkRtJ7HgM.3jKfgqNdiwkzns6.UsQDBnkh1XcAxPSxNBFO
-CrqBNjd1lNQxYhUPUt1KJppuGVVpLgVGjlFRg6B0WmQy+lh2GJryIBXeWM1I
-NGeGHxzsbLsoAwOeTXVd8hR1DjG.Zjn0Qg6amJXAqxRhNjS46pl3wjdX22wR
-99gfvsMcbm3E4eUy5zys79PwKt9hT54m.b8Bw3fCa8AdDOGPOntPT6BXm6uf
-CuLUf2kkGjqzjgU27n5KtxFPZwpfrv50x8O3sQS9mN57CpnYqwOMB8+w5C1D
-tl2NOAoeZvNTSi0QBY5oT5nFSXgjqhBhe+HR0r9MKKaMa7ZRDlUVASlkdXT8
-Ja3mee352S2zrck7yILPhnaP+8E2+2WHra1jH3mo3q6LTwZfaAqVqEkNqEgY
-BceqIEvgkUGxyShUAJ7nkIyQ0mi0GT+dvdDZSL8xDFBEwlQ.OcvucA03Ua8T
-WD8wf0eB1QUUWokfm90gKc.IXX2QnyVaSKSqluj1OV8qYTMZYyfstQKoOuOk
-sLxhtQlGEXGUbOODwNaR763S3uacX55npWXCedLcjqCwtiJkLC5eD8z+H2z+
-9Mm9mqoQq6wxrn+Ypm9m4M8ueyo+42d4jlE0OK8T+rto98aN0OyNpVe+5eek
-PbjdgZTnNdLOnZmFSETXpdIOJPjBqoZo.lntsHzaH3p8PfLiCAkMUqbMbUCh
-VnuksaC0nLMs.8ess74k9hTHD6wRm5NadNjs1GR3K4PRPypwpzczNIMai.Oc
-GAqlasdyQNBjIp+L7zOtdwJCgVz4wFlMJ81.tDhM7rjuvHjFxbikV5fklmEr
-jLQarVG+mKWpsLy5AnzuiCbh0F14bcbAWSL3BNMN.EWPOGfyNRb7tFMJ8Cak
-HAm7jAQCyLn0jCDag1eN3QYl4L2ZUd5.ity8S2ezQnkzDgLXvxpYuD577FM5
-5VlMSGhyOB41alkahgNnt+bi5NiV40F3IwB7RHyyD.nccd6ly6Cdal104swl
-cDBBaNE+N0lnj4VYcBgCHyrCHq4XrPl4wxfFwlf2qcV9dfcS0P97mvr8LAvN
-ZXgN249PzI1FY1e55j4Ewbte5ZA7ycRVDu9sqLG2nYlzAMGex7DmFKKrgUim
-TKvK8ihKzpfQtrBl0oKX19ViQvvWVAy8zELW6QMiYbQELhqNlkNybF+J7LZT
-ig4NWUhuNO84NiQScxXjL2YLZi03oaZL2xNQmm9bWJSScBFaRNOZ9Zg.ycHY
-Scr6Lm6Pxl5jPvQC0YB+0RGXtWitoNqQ2bt86YpieOSuyC9qSJolyt2OMd3y
-s1u03SAjyMF6Z562rGFtfL.EmeDRgwbubUcbfYYL2aWRK62QuCf4dIUVlSaV
-zyu8YQO+GzRLlqj.0ACsm67uFeEWcAUY.z.x99xmdDBwb6NC9JjZLn3rCh53
-KylbFjdcxjbtCjpSbz4NLpNQQm6EOfM5upF8tTxYu5y3IsOVvcNAxe+tNuCF
-x7.v9ggclRkBlcTPGu.9SxOd666Mny9Udz8D9py.xkMrRv98eflV1DM7G+hc
-A+hnOaDsqCatMNotJSKRoeHr7dKNQP55mByoqyOjJZh9mcJRiRzU8owGBKZC
-et3tPzuUh2xa6KZQIQqZ8Ue9+Grlc7eK
+10037.3oc68s9jbiibmeW+UfnOuwLy5paS.RvG8Ldhck8sQbgOumCOS36Cmm
+PAqpX0MGwhrLIqtUuNj9a+..qG.ffrHHAYwVs1YkDK9DHe7KSjHSf+62AtYY
+1mhJt4dv+u2A.+2j+vNC42riA2Dulb7MqxxitcWXZTxsE6y2DtJ5lEUWea3m
+VkDVPeC2vtgiWHc+13zjnR5UfmOW19xCmz5vI2EVt5w3zG9PdzpxCMDx+yCe
+2g6.3frNcLDYwcg.xwrC+sCurkOrJKIK+7qw5NLdwwCcOez4SB8EeCY4qix4
+ZzUmP6WqqvaMOae55HJsz8HgKacDGUXY3pO9.6tneZ549L4u97hNxUVGWrKI
+7kojqDXiUyUbsrdKyUJiIzRULhUYa2FkVd7RkQehRXu4+HNubeXRbQXYbV58
+fxmy.eLMaYAfxcyhSKiVCBKAqi2rIJm7B.kg4OP3VfswqucWT9lr7sgoqh9Q
+P4iQmtXXZJocuJhdxsEQIOEUbmojBfbb9yG56dVMEIKBrIKsjgab9KROUQ7e
+icJmpa+xT2+VVZzsqHOYdVRgFT4x7W.wki.AfSifSgnV+m1NZSZU0gviuitQ
+ZVGsM61kIgoeTC5RZVIs+AhK.Kox4f8okwIfvCxQzyuKd0GiVeOS5pRvLLOB
+jDtLJIgHZ9edys+m2PD2VCVmAN75LEcNvREc1wWkflFDohxnc2ZqhJQIKK2W
+VlkJSnr6bex9vIqNS4K6hN2gt4vag6.hB9MBhJ6ByC2FUFk+gnzvkI73QwOj
+Rv7WkP3HbecNXrSDFUJbIQODt5EdIQXy.zApfOspIZ1l3ssy4Wh5ikeMEgOE
+s9Cgkk4wDtPz4iJNwG4arGNC3lnOsKOpnffexXhDDuH18bWB4rYoefxv+vp3
+7UDpY0y7Y1+74NK9AQHAYtAI9QLXyTezPOkYHfWEr7jNpw.03g045tPW7v6u
+gp5qaIbmvGhj6q+k3DhzuptERU2B1p9ljp0E4yXKk34nd1uWpQ+9+4pGylvd
+MOeUna6NvtMEc0QOzUmugt9lCc01ZbfWo.jZiuVtOO8L7pofTsQM.oZ0+9Hw
+Eqn1FuWScPRe6vSUr.TPbsa4K.tSBL53Ds83wNsT1wscjjOShSIBVDGPoXdc
+iXrbeAieCuMWEsHM54rk+tLoHGTl8uPeHU8Vq1.a6hjLGRpKTARZ2wsUfa33
+wAWbdDCVn9MjABw4VHVEkKI9on6VGG1cIBTm.l2jjEdYDYcn2AbCLfeLB8A7
+6ovj8QYa3A+N25RxReHkbLk77QNwGgap3wr7xi20sptiCTFKEWZeZbYQ4K7j
+.gqukvgnW5NUO71r0GidgJP3mByEa7cWAaSd1V3sEcWAq.PejFUw5GRJmWId
+bCKzqYULE5OHWuyFJ8c3FysW+zfnzGJBp1.P+yUvtlCCxSs2bdFGChC2A5q3
+3dfAgZFChPCnOzbDEhmhygB4aIDcrQDEZsnLTy.QsciWe7nSsN8r4i5iMejo
+z2b7mJa9XaNLKWXM6+8Pey04UmMeA58UylO50rMejl17Q8ylOxT17wVFwluK
+5jJCh6vgYuG0S68FC+AimJ68PtfK33iLB9yqQ68BT7qo8dTWs2il0166JbDK
+nNMN61jymDWT9kiWbcXYHGscUR7thy7vSTXvMgKKxRHbBB29Q1mIe+1+2YY6
+tKLdyI5FQzINI5TCu4a4iwr4H9lv8qiynmf65Uci8HWeeWH12h6RIj2FOwlF
+9lzxnzxOTTFVFwIRvcyGOymemv+9aBz6C7haVFVDu5Hw4+hNQykuT67WTMC2
+lZVQLQBM4jxV6+7zAqiWQmv6v7W5b.ZaPwzUXdZZHV98ddBQ5EIaz2hj8atH
+Y6i4E.wFKR1TvM8moPZvboA1kAWXHWw74GqKWOLn+8Ppe.NVc2IpcGlty+bm
+6SvtCaffVJ6ScxCpCHbB2Hm4NolMq0DwIVxre7TT9Awxi1BtIb2tym8jH71v
+emISGbxDLgJvNC5zYxidJ9vyc9jg4DhPIgBrOm0r9zoAAdvZQd593ylW97hS
+VPIrEZeoXWELwMm8Oi9o3IoBw2W7GAbYGDv04nvxQBlXhHJZolW3Qc5uILQ3
+slAbMI4znFQaRPUY61cb2I.K9SeOwe6.O0w456JgVkRFHwjZSBwUHm4p8lkx
+ctlyeN8+jtJ+h0xqNE4VWC4WmfeMK5pnviYEk2xm3cW.rTblwpzOuGDB1vx7
+.vyj2WD3j80pDd5eM7S.BrDQ.n3Nvu9XT0DlQSPpyocG8YJum72DCIf3R.wl
+cF40dPkeA3AxHbH2dX4wS8czzt5Sja4WVkGuqjlIV+UxGcAKephVGWkxGzwD
+QZVwof+w+Q1Unm7XB9Q6V2MVR2boDBSbV3WAVhB2mlPOY4gZSrW+3xrHE2DC
+VvngznuKhRH8resFHghwf2nUjKQo7DoTtHQBm3OOYWQlRox9B2nz6HngkfN5
+4Hyq52P9Vxv3M15yaHxyvl3HHyxQBDYA1PywQ5OYiMY9Uhm8A45QJ5CSrl.j
+TgRbHKfyd3gjHPwiYOWv.hJNnDPPkGKnBT6zaaQ4Rjk4D7vMQ6pHCZ2i6m.F
+eBdv5gN09odRXmFwm7SnZjeCiB5pupKQdpG5tn9QZk7xx1dnJuKLslLKUJbz
+mLVBVR+OskQs6GgLvRxDtQIjKFE7wkgmxnb8PGoI2TXRAwst7BhaYganN2EV
+4d1Bv1vU4YPl+TrCQL27JJiSR.ViFJouUqLDa+wClzqIhnX9npx4Xv+z9xrM
+a.+6QEYCxdslN3zcIajiDgE5zhn8.kHO56cOkJ4ccmNZgxGWTUOEfrMrDPjP
+xjNAZrDH4yNOUzQa2wSfzuGVc.pn8ljfHKWIMBduNhX1fq4mSfOktpagLuq4
+LIVFBWODWq.IO.VhtGDEt5wyiLlMmu.Kh6lTI1mejUUBT4Uh6n6nAkErLNcM
+wG0rIhaYKMjTDFOoCQkQq4B7pNj57vmYySIM4bK.GsdwSh+wSmkPeyie3wRP
+EACjGQSf4hSrhiAIf1THlzx1wpXjiO8TwLbvsxLNkuFswLrGHyPt+pib+SgI
+GE8IGRj9yiHLD1rjtfRnozypPFUEQnioR8prcwQLVXbNHm38BwainOsKKk7w
+Vvdd.aZVqXSTagSCCw4BZGiMCg4irUSbChvOoOxeUVksVJEFwNQePZ66JyIy
+NOZKtKyEo+Jvxa5FuQ1vpLzkq0n3+B0aiaq2P6nZA8ou+3Dwb+80eOlT50wU
+FbWLlMP734ZBD1CmkOgf+2AmINIWSHSBR10aTDxXTvFCUqbdFNlp0bY9SGzq
+g8jpJMHNmNBq1kowtgLDpkrDRbHa7TiFyWn1uU4LFpkrFxtg6YKg4R4ehzIE
+4VDxxxpka5bNF0vcbzLKssz3qIlzhoheBLU17UxifHvqT87bxMmuuOe5vO2h
+QBpmE2XBPb1KxL33xupwDJ2wRj6.8FOnbzW6dbf5nGGtWaONPFRRczBFh2Uz
+iCzWGdb3d873.80qGGtuJ73PJ5vM6uQa2nFda.a2aiK5rw4rWTeGMZvGBq6v
+SkCDHS4.AxbNPLYHySkCDrLKJNsIJDq+cSuxTLGeYqw09oRUXsSZkwMCFNPf
+DRSUcDjJXq5ThTXSJ3DHiLhaMb9lTrYymze9MRxxiJ9BanHTrjlnJ1CL0Ejy
+ZQIgOWXv.mWX9bh0LzxdKgkj87s6H21gP0dOXU0bYRC9JgXmkFNhyljafLkV
+JIQrGQAPRqsI5UUGoeHW3ZS5h9HWMSWGdedfXQRTsQDLB6aM.vHo7mlFid04
+OMqAQurHQizayWIq2Jmik.0rx0QEkworUrREu.6FdAcf0paa0dnsU7z0VwCs
+s5NcsU2g1VExEpQtw132pysVuoqw5Mz1p+DRXsFrX.bBasvA2ZQSXqU3aA6S
+qsCbmswqYKcjERyfAwRDehn33H5VhisjayW35HeOorFJP38yt9DhA.MIy+xj
+SnbRTwsZEw9csjQ6BWWlbhwZccaeXqrC10mPoac0EqO7IdN5HzbQCFnCMg.c
+nACzglPfNzfA5P8Gny8B.cdW.ny6B.ctWYfNjIY9c.nCKRNQHQfFWYfpKbcY
+fJ2IGnBYZfJzn0bqGKRSzdsF21aiert2dEGPNnCiI9cm9QGqCcj90g96Gk5P
+GiG45P+8uwqCcnvb3FX+FoPzgVXEg78aUh94jwX1TI5u+dPXJHZ0iYf3zh30
+QzRVJY+CDn+qYgmunVUmeJKyOWO.woqiWcdmlw3B4sVO5PquUP5eqfzGbAoi
+9VAo+sBR+aEj92JH82vEj9fxSt9WN5POqYGcjgH1hS8WnVeO34FANjkRcyph
+QWt9ujYGNn4Xwn+dvuFuMB7WhhVS8Z+UR4n2JBw2JG8lDI+V4n+0V4nyrK0C
+y6jAmSFaqM.OVKUJxkCg7u8eMrVovnRCyTEHOZWVdYA3mHilO5S+L3mrtEVY
+8hbL8A94wRX2Nn8x4uV48axJ9D2CKRzPuXu.P+G77zPDVt9K7GuJ9zSes58o
++dFQjCMYJ0RjCn0LWqlQX86gnIcKda9TGxVWn9UfimTYf9Rkz0bihW1tLKYr
+FpNF0NAY3CDxXzuusfMnVFVNGnl8KXCuerWvFrkKRGa2oaAan8h+SXaEYLEK
+Gkx+SFsvwVzJtbXUvWgx+qZX4cp7+Z6F0n7+PsW9evtrVCLfkZfFp.PD9s3h
+Hv6mfEQfZZARHtPI3GiBuX2CWvrmuNfUq5CGOGvPyvgE380vvBPu5GVf20aX
+AnY4vBBd0LrfusppzfL7jOr.jgLcOc0t+DNr.zWyCKH3UwvBTLQcMOzfKcyZ
+L7.7.WcPBFgAG3fmtwFLaVePd+Dr9fDbEGa.pOiM.Oe8BahFavgTMqOIVQkS
+r2eLqI1jkjPyqL9Iw543xGIjHZ07uae4BPQFf7AoT.vCYQE.JHCcM7MtrJA0
+XSq8R1B..4rxu3rrQKkVskjbqEYXaqoeUSlQn0mub1A46AhI+B8N.gGyIvhE
+DRKM6W3LBeXW2hsbIyxCFt0I4sTxmXpF+cGdGkbq6xDF2prcuLZrJuKwp7mV
+VkAWbhjyyBWqus5DMAqNQH4rz1Z5VdhnJmMK7z7nf2Ap+jiXpV5JGZFeGyr1
+Ds3h1L4bppdWtV8SU4muxZnhcIk0Q0A5tTsTUcV45opphVTTSUUu9VpqpSU8
+hXsUI4D4EpwpCedY1Usguo3Dx13.9hqzt+lvH3kp+JAIZkR07NtRs3HW+McP
+iWPB+OSL6Pr.QcifZh4ohxu.9Srw9Pog.zcf+Wo2CXXCKTkkLUUQCMoPNbw6
+.+e1Wd5InWr4bqgtQMv1kMV8X0NG.ca0fJSAVEtuHZMyiE56NLs3Y5lSohW0
+cfegAbQ5mDWcHcirTlgR1dFw8rsxxhH5FyQH3fKpGpXnT.SMlZIk9Ie4vNdI
+ffdl8L4KedmknRI53NhI34r8IqodXAnEbUNi9Qak2ISia.8rUDzKgXbbvshO
+gT0AwtI435VE6WgwjIMprlpVHwghIpGoo3pXI8dIq38jXfUzwUepVoEMXeuU
+a7shFKA+JXXynz3Z9.nKpv4pb6fNSwTIaqf2gqyggJ3mnZ7yQf1xf0LtHrBM
+UkZuugDhYD5AKGqjcMZvx1JDTs5D7zjH6VFtqc32Z9AKUQBjG+KrLIn2TT3v
+ULb7peNOXcJJ5BJFsJeS5qqxRSoMpQmsjS7gaaT+4K4f+GVJeE8V0WeKtNHb
+WfsGFS4lVeTkY8eUt8CcBVHeNGeTsyUS4cZTJkVyOzVqj77eglJNWSsRrBgB
+iqUJuP6NdZjaVNP8wMplamQTmDAc6DRoObtnThb8po.Z66T6bXr2UPsbyxGB
+Ghwx+AlVRabezHy8UoQ5Lxb+QgQzelve7KTfd7TwEf9JLB5Z0I++dUfK9bT4
+.YFSGuPkMJE7BmWq7hBgzNRSdwe+Wtl7AWEiIBItV385gOnXw5W2AoRCwHcI
+P59ph897VhaTR3KKNkSIryQsJA1DsFbImKL5.acvchIBUnMILufWJhi1i.C5
+BdWWayAnuR0xSXpIBXS6LwwgX8JKlKp3D34SLW1EladoO2uRk9HDKCF45Ck1
+8jIIFnXDvJBKBDccDEsqUu75NtV1hR.qJv6MM0VOZpMrNsJPE4yzdwI0AUch
+wmeUzthP6bK5JDkcu8xCMb9jpngKsvvLF7oIPMJ741XK0yCRQsHk6hkCyG7A
+DflKvXcHZV3NvXk1oKUyXGClgzFcYMtgpcCS8frPCRdTJW3UyBZKm36MWxSQ
+3ev56ddWyW9CIQjpblWpWxm27UoZT8poU5QZuhZktYUoMuzszXk0Jcepqt1Z
+2TCUXq78oNQ5ktqFRldlFEV1MgZrqNmY8x5fR+xTpmOGmtN64A3NGkYuflUO
+hoXq526X4ZmipLPHvpSYkv0NiarkVO+zzMhcz.OXSmCMjC1EMUgMRkCE1cLK
+Il4Qz191gLaefkfMfMSk+2NH2ZFVlH1vrvA7UgICX.SrGmn5PreP++LCDsw4
+bMnBD1QAmSg8enu+qPEnMCQCZH5OHCvETY3v7bgqf5hTgznq1xt73zxMfhWn
+zave3NqMfsESUNMnhS4nJetPdu9zWJF.WoKIWjI80xCh6Di.2C9vqyTDx91p
+HYZ.m3.spOYaP8IUdNHWqkuRcfCat.ohmJG47Bd6FHU7vCjJdpBjpWval.oh
+eSEHUe+YcfTweKPpMxkdMEH0+h5zNUy0fjgEPU7kCnpUWBnZvHGNUo0mjYez
+TwCOZpG41W8HpFX+5MhpXCDQU7TlKjpbp3qjfoheEEL0.q2vASEaxfoR96fo
+KTpPKzWswRE+5IVppYCekFLU7HDL0+vzUeXntFL0WgFbFZvT6RkgYz7RjlXh
+cga3aazHpNqquKrYhoJdRiopJGHlWwTsgU4FpC4suJ2v54zaqNSqHae9JUMp
+FWOF.s2SWGUTFmFVVsvBo7sppR4uva8z18cODVmY895kVzEdmaiWuKiXuoPk
+sf5E1iih4tIPUPV5zsgCbUnAT+qxtuNwBslRVXOD05l.b85dALbX0d2MUtHG
+LQ8ytKshbpK1X0QwKK26thz29PH5.8sdEeNGgAGoNesRO1rvfXLTQLvbTeey
+OfKcoNiiY21n4pnk9JzlUDf+tdeNtvNgNvtuqG5f1pw8yKAnQUOBfcZ.ir66
+5QZ01YoNPZmaltGAUckquFWydYmZPlvFB750GMe+ScQEZTGvTfDaCCTdayNO
+S5E4oKT85YzxUT2ogdIb3xV0RPjqau7hMmdzGUjREW0N4kkr5Qm7gnx4TeTE
+MGNFcxd6Pj71FDCaTARnpJ+CMSgBGGpdOGep0j10q0HQC2BfhoSs+1cwPOE4
+XnhEULrq566ZhXoOknSBValSPV0aMCW0oXd2AM.Kr9bndc6iWt8zGujTMSVW
+.goMn.b2VIIUAYvtuqIAdD7AUI0ENm5jikHz0jS9vHDwp5qES82fopgf5pJY
+Tba39tliioKb6qK4Uk+utJl7O0jW70LfflOHK3IHHKAJxPTEoHR2tMu5LOuf
+5LJu43DxhGmP1fmWgrAONgrAOuBYCdLBYCdlExF7XDxF77JjM3QI3AXiFxl.
+X2BYipZLZdFxlwhp+JHjMXyGxFrgCYSPP2BYCzxdtEyF73DyF7rJlM3QHlM3
+4TLaviPLavyrX1fGkX1fMcLaTpiqJnMp.MttAsAa9f1fmcAsAe6jICcM4jy8
+f1nbPnVcKnMdVWWsjWAAsQkGvdV3NRd6dPadmh64yCbSfu8MH5V10rCuv9mK
+36y1EkBhK+g6.umtyxVsawmGElPNHN8gQaGbGIUZHtNhX+NnQbC2VLE1ZeMu
+WiMHaYwo9rUs2Lcc384At4qKQ0Loz.TZE0zS92iivPzmpsCU2URx+23xGAgU
+ZJGhr58zcs4nOEtcWRzBvJ5BwvZ592LQEl1sWPznBKAqyhJNdp6.+JQaqLLm
+tbKQ.6JAgKydJhpz9RAHrfnXBhK9wJ81xvOFUbXcQHbUDHaC33F.O2lAMiS8
+PFayll7siKK.IQaJOraR+LsUSuuiabtil9srpAFI76.ICaBKaB75FJWtD5Em
+dawCMwmquX9bhOaKtB9zzxfPikNWiktVC6z8ZPRCDIo1hYjrPM08aCkxcK0N
+TOTS1jmsErMbUdFbAUflIeWI1SDpucczRBukHLePsgSHuHb6YwT1RBBc0NII
+IJ4rT7AEuQSHVdA9vKvQ32x6YWFDWhPcZhbWqzOOQsqYeWaIW+dIJ5WyRmUK
+xhcQ43vFj0h1O0v+g43V8UCIDjDWTB9o3z0Qe5mA+Di6ArtE9yG2qsBY1FpV
+ne9wyGRTlxi.Dt2xnbhgFllF7N.yvDuLvBlpxFhC7jKTQvqtY5oY1F99MwaH
+W6zIyie3wxe33VTixl1OQa9+LfzzhBW8HX0igoODUYFhZK63iDlV7Lskp5UP
+9R4Qilpq7ZufORDsDKccgUHqlL.YOHgD45gsqRHG56DRB.cOn1aYDsZ66JtX
+UH6llAw6jmwuNh3UsZUZKrFH1MJhcGMADfuieYAv2STNxenHciO3DiF0W3Ia
+lNM9doEjqrmSOiDQLNuNdEwYRlc8C1rqtbAADKccAyOzy2OCwitzePeoDOgy
+We.Xh8FRO4nv8f8o+NY77TPLZyf.HRbGCre25vRhaBL+J9qL2AnuLxe1subA
+QC4n+0DHrx84oETuvmB+EPxfNdh9KHmCN8zq22Ib+0V.CNKSnNfNJClyMDEr
+aE1AET2xZLpMrWfcCufNH+paa0dnsU7z0VwCss5NcsU2g1VgNSWiswuUmasd
+SWi0ansU+qEgE1GwfNHz2P3ZQ1hqIPXog156T+xiK0XPJvrvuUKDtiHCrgOX
+u3ht8mK5HFHcOo8eWHTZ+m7h2.xWN9pheA10GWAggiNNg.NvAi3.mRHG+A2Z
+stVz1doZEzaUKaoMLXaeQ.RrzFVN65iK4HXvLOzDx7rFbqcB8zEZOtVe5f7l
+DPKVZgfGhskhKZ6W2UJgPjLn6Jj+WiONdezdQd8mZJYmy11QZxtjzdEGl3HP
+NPC1PAZBMTfFrgBzDZn.MXCEn9anv6BFJBlbCEnAan.MgFJPC1PAZBMTft5F
+JjgtjW9CgXeonv290csCZ2PQvci7vn5BwPaZJbpG5WuZ2RKzSiGgt1jyqc6s
+1DlNtsVouks9s1ZE3Tas22wcd1On+EqWvZqBg9+PX+WGsM61PgD9okH9edMS
+mkJJ+46AgfMwIkQ4KDibeAf1gdJB7uF9I.AxIZU4wb9VUfzUFD8lBftGWETh
+3lnIatLA6zDN8aZPFV1Sxv6qRnmUOlAhSKhWGQnJhEQoY6yb6iyng1moJvEZ
+ziYyh6N.408cEfeYUd7tR57m7WoIgQ7grNJr7QZBIEllxxYiheDvRdPx01NJ
+zC6yyzli0.oGbKeZMOyhmnF+wuvsCnnJwITltOM0o3m0G9LifaX.ml1vC.HJ
+mtviY.g1c90gqT02i9ajK7kN2KsznWxs+SHcn1M9hxnc2BU09obqk6KKyRk4
+evNKOZ2F89H974CHd7bi.eRwt50Q5DgYkQHQIwq9H2WOmN88Qzt24bG5lMYo
+kaBWwsmfcSRzCgqdg1gNtF1e7J0VU6st63tCp0ct3SGZc7PnjrE+K8zqv147
+KQ8wxultrkgw0XOZVkX8aWdTQQkYwannGQr64tDxYyR+.kg+gUw4qHTy2wY.
+7yW.5fSPylaw4dnHoDcDsseDtecbFHKE7O.x1roZtySxx1QO0xLBLJ0Zh4Lb
+xkcrB8b6920oCmvAqpKKlqjsqx0JZoZUNIsKkcXdjFeGNrUE3oZzc80n6hlv
+tKzEa59KqpBpRcLc7RnJCjJOmyxRuhgJIir36omGZHzcXRxPM5i+x9bJT78D
+cUlOOk4fcQ4fOllsbAHO51krLr9YVZpbjLbxkHp2xQIatyXDDNzKGN9M1ZXD
+DT28EpDDCV149CpyZtNbR0PeccE5roYc55K2WPWOBtsn6ceZBLkP5C+JiSaJ
+9JGc.yMTGNk6ZjAEl8sNYkFC8UbLTeAi8oKiOkdgcAHjd6kYSHZHhagomm14
+.GD5+oYDnKc5OnX+JEb6DRD3GFAOQ.5zeaBTkiOBuk3a1Y47tneTl8uPvFgl
+R0PnqwMjXWjV5FNdbdBeV2vB0OcCFwA0WhCxXDGtDzc.DGrs2YG7cg0HTvd3
+MAwTZ9KZXmkUuTh9QbG38TmiYFcqxtcBbDyb62WAy.BSHVk+AVtfx7il4XdA
+fwV9QpiIUabrUutpxf5PpeV8gJtaDPv837Nw1leTvRbhZY0Y2fl75t.W9IWQ
+T0Os5QvK3MSyeLWlg2QK1SrFakKtDfYcbvUgGc+DMtW+L3mXhZ.3oiP+7B.s
+BFN7D+Yv+z9Rxf8.+6QEYlRHC6nl36LP+gC5tD09T1dIWA8+zNpJcQlhKheX
+2fd6FXu7GjY3GpEdNiY+uQDILEOVPohC8vy9pCoWlc653hcIg5fqeLTwKNh7
+d3UPNY54fnXRuDb4JsGH1r3uL5PdT3ZMn.GrUcbtTtup7GqF2b0bl.n3RqOT
+Wjm1syo8ThUqpqcDU46ECFeAsP8olDWPmLB1nSqJ6gBtW+2U.ppypvRxnXWE
+wrWppTs1Q5HDHtrTx3YIWOtjXIcUT7SzX6uKOZWzgZtf3j6yrhQNqpoRGLrT
+YWXLCq7YApOG2DyOTX+V3r1ZvYYdZnAqshh+mBIP8DeNn+Ev5dtpMgcJFsNI
+Kb8OB9SwoOEWDuLIBPD.dLd8ZhGJr5rqxIGxsyM7BC5SBOkyc.AKfQkzd5yN
+HhPjCqrU98zIQ7WniThID+ClpCC42LQwbYGLe.iLkaXPMBZxQkGUCTrycdX2
+UTvbG2ifozigI1nLwDMLQgdu+bYXhBIWZWHKG1IrOXx3OTbzZwXHjv6cATY3
+RLpPBElCdatNCdg9HMJkzmQuDf3GwBmyUXSO5kyanz7ajz7afz8QTxVCHGEl
+lDr+XJu24Eo73nu76.gmRf2948tJfZgYcrxOG0S4XySIK+01Fta2wqpSh0HT
+bTZXInPifGqgNsGGQ2CMA39W2fCJ3bHzZFg56ZOu7N.ZAwWM2CP808.iEnTw
+tu+bIRoLIEC3e.ZTDStBNHf5mCBHS4f.DwGHgQ0CAWzIoGD2gCPPBNC8NPPf
+5so6Atnqp6Ahbfo0+.zsW24GSnuO.GDFAXejNIgx+bULSuGvEJkiwQ83R8WU
+DB+N90UE5TlUMuXwOEc2e7XFZyVRTpBw3g6j7T4UgAL5S6xRIsfEf8owkfhx
+WRphWHUV.rJLErj7OY6hiVCxRECo6XLYZAbS4AzZno4BRGiKsGa+dM7St9Eu
+sEnossLFxqN5jiP5L6PcOGgfVHdGWcljjDRnRpFfOZOElXrv3HPS3SbJ9o6v
+UeQodFJTj2LzyCdZDDNHZzqPGOnleWCu8I8L9dvNCbD.xgvfdOYliPhsg7Mi
+F882yMpclMTSoiyW+OBJ4HH9pnjGLCUxEHRBZ4boK7.ycfYzPIrsFTTkFO4S
+H254Lu74HMvBBxlPe45ftIRAlUva1vQ.d63XCLkDji+7BgyFMCQ3DHRuAP3F
+VbyGUQzoGjSt6bcv4DIByKbNmQ.miF4CVfOL1LzAmY.c3437HCeaAz4NHftw
+UFc5Q5p0etNPchTg4ETm2H.0w3blJnTNyLTN+4XTobdagxELHTtQS7b5A336
+JWofw4LKw1p1Q63lkkNLeXrDN+PJzWUQXby9U4i2AnyZSAceyJmayMgojWcK
+zLq+dvGih1UulDNueBUTU62FadsfbE2hvD.MzLxtrnPy7w9Ld.XSbdQ4hyUK
+GqVAFiBy.ZgfJW4a5UeVnY1kxvnRNQZlOOTg92yVWqLZOmO1270sOjKpQFqj
+TRBSizd8chnYueaJyIghSkORYFakN3j7AcekSjh88hUxh5nfepLTH8bxenyb
+6ObXO6nZ++fV6HgbasWm+fizjJKDsNdFRfE170n47YllgHuWYS0r2bXplsgW
+moZ1yLS0LZLlpYa7Uepl8l6S0ri0axoZF0yoZFMFlac76sysPt05LGejQfyL
+yTMilnoZlWI+JMxcuY+TMKnk+U4H28mqS0riyzNzcz.lpYzn3757BdyGNBva
+i573MCP37m8S07a.DtY7TMO8fbCZplQixTMOyv4bFAbtwcZ7lC.cy9oZ9M.P
+2bdplmdjtgMUynQYplmYPcdi.T2nMWdyATtY+TM+F.kalNUySO.WumpYznLU
+yyGrM1Tk8Q9BLsqy07gk4b5LUsnZ9g0OP6ZL4vByYyEloz2wHfB656UDf5ah
+Q01.ippRW5Jxwo5tGHxTTtqEIsIH2LOnKMAw2ErCe8yqlPEloIvzaHp.8fJf
+vlqIvjL0uI35XNFw42kNLBjoYD8gJXHFQ0lLSTxsg51BbLcKXo1s.eC1B3Vm
+O6dCvxbhh0dWW9qiL3WGoyWWdOkxDzeEutK2FNu0NI8LY4qiX6ZPWyljHlhh
+8LR2fy6Wj1baJvzENDgyqruYMD9MVajeCJr4OzOdyjTn248HSGtsSSNJM6zC
+tSnkBi7NuAvfeeXGogB6sEFVcoWMny6B0WjqhbsNy931zT42YtYm23JJM0Ha
+lOKsIRLBT5dzlPs0lTPv4IrXGWgMfIgyabBtmtXCAlSmJP6AE.amKiLQioy5
+SFDhFh5gXO+pd2UgaX0Y4aGNyDt7KXTNAhm27JuZ6m2okAUCLZCwUk192DZl
+xFXelx5A8TRYYmevxGsYPyHcEdqNtbE3iG2BEXSmuCccSJTYqMYvfiht16pK
+fE0sFYBnBTWG9rsAChfcOLGeswJcGNVIzB4zAvxg3Lfq1fktPyBV1mPy.69n
+UPVAJQKEnsWS3RM5LMAWBs3lLlFuPW58lTxBpMkvftW4h5AjgQQLQHsGCtAs
+Xfbz9qaP.aj1VKQdF7q6oKumagMynz9tNvBje6ixwdHsF8iEjAGvGRa6l1FL
+ju1V8PRfO6buJRC15XQ3LLNzhamK0IP9BFe3y1ZCvaaP.dasgWsMH.mscODr
+jxHxqirkyvks7PcR1ZHC2xVayW1Fb1is0N181tF7q61CYK4bP65Hb4Mbgq.b
+mDtFhmo1ZGATaeCxd01drsAsGaGzCgKt7+w.MAOsQt8LniwdZir3YP6FdZ6X
+rmAcL1SeGiQlzwXOsQT7FQGi8zVQzyfJhdZ6XruAcL12pGRBF1wX8kF76oiw
+1NM3XL6BF2wXescL12fNF6qM7puAA37s6gfk4cLtGxVNCW1Rvw3lksFhiw9Z
+a9x2fNF6qsiw9FzwXe2dHaMBNF2CgKugKbI3XbyBWCwwXescL12fNF6qs8Xe
+CZO1OnGBWs4X7gznNb2tmhxKpdbZC3lsg+NKozYYhNQDHk8KVtneSdDspMX2
+a0IByW8XbYzpx84zV7Me5PB0dy1LB+NcebEdBsCeCKwyo6weE6BY8OVJq+tO
+++GDVckOI
 -----------end_max5_patcher-----------
 </code></pre>
         </div>
+
+        <h4>One <code>pattr</code> per knob</h4>
         <p>
-          To try it: audio on (1), play the loop (2), click
-          <code>Cutoff</code> or <code>Time</code> to point the knob (3), turn
-          the knob (4). Until a target is picked, nothing is bound and the knob
-          is labelled "-".
+          <code>pattr</code> is mostly met beside a
+          <code>pattrstorage</code>. Bound to another object, it is a two-way
+          alias of that object's value: it outputs the value on binding and
+          again at every change, and what it receives goes to the object. The
+          binding can change while the patch runs, with the message
+          <code>bindto &lt;path&gt;</code> (<code>bindto</code> alone
+          unbinds). So a knob needs only one <code>pattr</code> between it
+          and whatever it controls, and pointing it elsewhere is one message.
+        </p>
+        <p>
+          The knob's moves go into the <code>pattr</code> (in the example
+          through <code>s fromKnob1</code>), which writes them to the bound
+          object. What the <code>pattr</code> outputs comes back to the knob
+          (through <code>r toKnob1</code>) after <code>prepend set</code>,
+          which shows a value without output. That is how the knob takes the
+          value of a new target, and follows it when something else moves
+          it. The knob's own move comes back the same way, and ends there.
         </p>
 
-        <h4>Reading and writing take different paths</h4>
+        <h4>Choosing a target</h4>
         <p>
-          <strong>Read.</strong> <code>sprintf bindto %s::macro1</code>
-          rewrites the binding of a <code>pattr</code> at runtime. A
-          <code>pattr</code> outputs the newly bound value when it is rebound,
-          and again whenever the bound object changes.
-          <code>prepend set</code> writes that value into the knob without
-          output.
+          The surface holds no path. A target is chosen by a number, sent to
+          all the targets; the one that has it answers with its path and one
+          label per knob, here <code>targetA Cutoff Reso</code>. From that
+          answer the surface makes <code>bindto targetA::macro1</code> and
+          <code>bindto targetA::macro2</code> for the two
+          <code>pattr</code> objects, and sets each knob's label, its Short
+          Name. Nothing is announced at load, and the surface keeps no list
+          of targets.
         </p>
         <p>
-          <strong>Write.</strong> The knob's own move leaves by another
-          channel: <code>change -1.</code>, then
-          <code>script send macro1 $1</code>, joined to the target number and
-          sent on <code>fxPatcherScript</code>. Each target takes the messages
-          that start with its own number and passes what follows the number to
-          its
-          <code>thispatcher</code>: <code>script send &lt;name&gt;
-          &lt;message&gt;</code> delivers the message to the object with that
-          scripting name in the patcher, here the number box
-          <code>macro1</code>.
+          The reason for the round trip is that everything about a target
+          stays in the target. Adding one, renaming a parameter or moving a
+          target deeper into the patch never touches the surface. And what
+          selects is a plain number, which anything can send: a button of
+          the controller, a <code>live.tab</code>, a key.
         </p>
         <p>
-          They cannot share a channel. A write changes the target's
-          <code>macro1</code>, so the <code>pattr</code> sends it back; the
-          <code>set</code> stops that echo at the knob.
+          Every selection starts by unbinding the knobs and labelling them
+          "-", so a number without a target leaves them bound to nothing.
         </p>
 
-        <h4>The targets</h4>
+        <h4>Inside a target</h4>
+        <p>
+          A knob runs from 0 to 1; a parameter has its own range and units.
+          So a target holds each parameter twice. <code>macro1</code> is a
+          number box from 0 to 1: this is what the knob's
+          <code>pattr</code> binds to, and why one knob can address
+          parameters of any range. <code>macroval1</code> is the parameter
+          itself, a <code>live.*</code> object in real units.
+          <code>macro2</code> and <code>macroval2</code> are the same for
+          the second knob. These are Scripting Names, which do not show in a
+          patch: in the example a comment beside each object gives its path.
+        </p>
         <figure class="shot">
-          <a href="img/virtualisation.targetA.png" data-zoom-width="1019" data-zoom-alt="Inside p targetA: the target part on the panel, and a low-pass filter below it" aria-label="Enlarge: Inside p targetA: the target part on the panel, and a low-pass filter below it">
-            <img src="img/virtualisation.targetA.png" width="1019" height="750" style="max-width: 679px" alt="Inside p targetA: the target part on the panel, and a low-pass filter below it" loading="lazy" />
+          <a href="img/virtualisation.targetA.png" data-zoom-width="1432" data-zoom-alt="Inside p targetA: selection and announcement on the left, the two parameters each as a number box above a dial with their paths beside them, and a low-pass filter below" aria-label="Enlarge: Inside p targetA: selection and announcement on the left, the two parameters each as a number box above a dial with their paths beside them, and a low-pass filter below">
+            <img src="img/virtualisation.targetA.png" width="1432" height="937" style="max-width: 955px" alt="Inside p targetA: selection and announcement on the left, the two parameters each as a number box above a dial with their paths beside them, and a low-pass filter below" loading="lazy" />
           </a>
-          <figcaption>Inside <code>p targetA</code>: the target part, then the filter it controls.</figcaption>
+          <figcaption>Inside <code>p targetA</code>: parameters that are Max objects.</figcaption>
         </figure>
+        <p>
+          In <code>targetA</code> the parameters are <code>live.dial</code>
+          objects. The message <code>rawfloat $1</code> sets a
+          <code>live.dial</code> from a value between 0 and 1, whatever its
+          range and curve, and the dial's right outlet gives its position in
+          the same form, which goes back to <code>macro1</code>. A move of
+          the dial itself therefore reaches the knob. The loop ends at the
+          dial: set by <code>rawfloat</code> to the position it already has,
+          it outputs nothing (measured in Max 9.2.2).
+        </p>
         <figure class="shot">
-          <a href="img/virtualisation.targetB.png" data-zoom-width="1019" data-zoom-alt="Inside p targetB: the same target part, and an echo below it" aria-label="Enlarge: Inside p targetB: the same target part, and an echo below it">
-            <img src="img/virtualisation.targetB.png" width="1019" height="952" style="max-width: 679px" alt="Inside p targetB: the same target part, and an echo below it" loading="lazy" />
+          <a href="img/virtualisation.targetB.png" data-zoom-width="1694" data-zoom-alt="Inside p targetB: the same selection and announcement, a route 3 5 fed by the plug-in, and for each parameter a number box and a live.numbox with their paths" aria-label="Enlarge: Inside p targetB: the same selection and announcement, a route 3 5 fed by the plug-in, and for each parameter a number box and a live.numbox with their paths">
+            <img src="img/virtualisation.targetB.png" width="1694" height="1392" style="max-width: 1129px" alt="Inside p targetB: the same selection and announcement, a route 3 5 fed by the plug-in, and for each parameter a number box and a live.numbox with their paths" loading="lazy" />
           </a>
-          <figcaption>Inside <code>p targetB</code>: the same target part, with an echo.</figcaption>
+          <figcaption>Inside <code>p targetB</code>: parameters that belong to a plug-in.</figcaption>
         </figure>
         <p>
-          Each target is a number box (0 to 1) and a <code>live.dial</code>,
-          joined both ways: <code>rawfloat $1</code> sets the dial from the
-          number box's value, and the dial's right outlet, its normalised
-          value from 0 to 1, feeds the number box back. The dial's left outlet
-          drives the effect in its own range and units, so one knob from 0 to
-          1 can address parameters of any range.
+          In <code>targetB</code> the parameters belong to a plug-in, and the
+          plug-in is the reference. A <code>vst~</code> with
+          <code>@valuemode 2</code> reports each parameter change as its
+          index, its value from 0 to 1 and its text.
+          <code>route 3 5</code> sorts the reports by parameter, with the
+          plug-in's own indices. The value goes into <code>macro1</code>
+          through <code>set $1</code>, so nothing returns to the plug-in;
+          the knob still follows, since a bound <code>pattr</code> outputs a
+          value set this way too. The text goes through
+          <code>fromsymbol</code>, which makes <code>250 ms</code> a number
+          again, into <code>macroval1</code>, a <code>live.numbox</code>
+          whose range and unit style you set to match the parameter. In the
+          other direction, <code>macro1</code> sends <code>3 $1</code> to
+          the plug-in. A parameter moved in the plug-in's own window moves
+          the knob.
         </p>
         <p>
-          Three scripting names inside the target part are fixed, and every
-          target uses the same ones; the screenshots cannot show them:
+          A patch you paste cannot carry a plug-in, so the echo sits in
+          <code>p plugin</code>, a stand-in that takes and reports
+          parameters the way the <code>vst~</code> reference describes; the
+          example has not been run with a real plug-in. Under it,
+          <code>targetB</code> shows the same wiring around a
+          <code>vst~</code>. The <a href="#vst-debounce">VST debounce</a>
+          goes in parallel with the outgoing messages.
         </p>
-        <ul>
-          <li>
-            <code>macro1</code>, the number box: the surface reads it and
-            writes it;
-          </li>
-          <li>
-            <code>macroval1</code>, the <code>live.dial</code>: the readout
-            reads its attributes;
-          </li>
-          <li>
-            <code>active</code>, the toggle: the surface switches it with
-            <code>script send active 0</code> or <code>1</code>.
-          </li>
-        </ul>
         <p>
-          When the surface sends <code>script send active 1</code>, the toggle
-          switches the target on: <code>t b b</code> bangs the dial, then sends
-          <code>names targetA Cutoff</code> on <code>macroValues</code>. The
-          surface binds its <code>pattr</code> to <code>targetA::macro1</code>
-          and relabels the knob "Cutoff".
+          Three numbers are in play, and they are unrelated: the target's
+          number (<code>== 2</code>), the knob's (the 1 of
+          <code>macro1</code>) and the plug-in's parameter index (the 3 of
+          <code>3 $1</code>).
         </p>
 
-        <h4>The readout</h4>
+        <h4>Paths</h4>
         <p>
-          <code>live.*</code> objects publish their range, curve, unit style
-          and type as attributes, and <code>pattr</code> binds to an attribute
-          as well as to a value: <code>targetA::macroval1::_parameter_range</code>
-          is the range of the dial <code>macroval1</code> inside
-          <code>targetA</code>. The
-          readout binds four of them plus the value, and the display beside the
-          knob takes the scaling of whatever the knob points at: Hz for the
-          filter, ms for the echo.
+          A path is made of Scripting Names separated by <code>::</code>,
+          starting from the patcher that holds the <code>pattr</code>.
+          <code>targetA::macro1</code> is the object named
+          <code>macro1</code> inside the subpatcher or bpatcher named
+          <code>targetA</code>. A target one level deeper announces
+          <code>rack::targetA</code>; seen from a surface that is itself in
+          a subpatcher, <code>parent::targetA</code>. Only the announcement
+          changes.
+        </p>
+
+        <h4>The display</h4>
+        <p>
+          The display beside each knob is optional. It is a
+          <code>live.numbox</code>, and the target's parameter is a
+          <code>live.*</code> object too. Both hold their range, exponent,
+          unit style and type as attributes, so these can be copied from one to
+          the other, and the display shows the value the way the target
+          does: Hz for the cutoff, ms for the echo time. A path can end on
+          an attribute, as in
+          <code>targetA::macroval1::_parameter_range</code>: the display
+          panel binds one <code>pattr</code> to each of the four, and one to
+          the parameter itself for the value.
         </p>
 
         <h4 id="virtualisation-use">Using it in your own patch</h4>
         <ul>
           <li>
-            Keep the surface panel, the knob with <code>r toKnob</code> and
-            <code>s fromKnob</code>, and the target panel inside each target.
-            The readout panel and the <code>live.numbox</code> beside the knob,
-            with its <code>r dialLabel</code>, are optional. Demo only: the <code>Cutoff</code>/<code>Time</code>
-            messages, the number boxes beside the targets, each target's second
-            outlet, the loop and the audio.
+            Keep the surface panel, the knobs (each a <code>live.dial</code>
+            from 0 to 1, between <code>r toKnob1</code> and
+            <code>s fromKnob1</code>), and the panel inside each
+            target, the target part. The display panel and its <code>live.numbox</code>
+            objects are optional. The rest is the demo.
           </li>
           <li>
-            The surface and the readout go wherever your performance controls
-            are. The target part goes inside each patcher to address, and that
-            patcher's box needs a Scripting Name (inspector, or
-            <code>@varname</code> on a bpatcher).
+            The surface and the display panel go in the same patcher, since
+            their paths start from it. The knobs and displays go wherever
+            your performance controls are.
           </li>
           <li>
-            To make an existing <code>live.dial</code> a target, give it the
-            scripting name <code>macroval1</code>, copy the
-            <code>macro1</code> number box and <code>rawfloat $1</code> beside
-            it, and cord the dial's right outlet back into
-            <code>macro1</code>. Without the name, the readout binds nothing.
+            To make a patcher a target, paste a target part into it, give
+            its box a Scripting Name (inspector, or <code>@varname</code> on
+            a bpatcher), and edit the number, the announcement and, around
+            a plug-in, the parameter indices. A wrong path leaves the knobs
+            labelled but bound to nothing, with "failed to bind to target"
+            in the console.
           </li>
           <li>
-            In each target, edit the two boxes the comment names:
-            <code>route 1</code> (the target's number) and
-            <code>names targetA Cutoff</code> (its path and the name shown on
-            the knob). Writes go by number and reads by path, so they must
-            describe the same target. A patcher cannot read its own box's
-            scripting name, so the path is typed.
-          </li>
-          <li>
-            The path runs from the surface's patcher to the target, through
-            scripting names: <code>targetA</code> in the same patcher,
-            <code>rack::targetA</code> inside a patcher <code>rack</code>,
-            <code>parent::targetB</code> from a subpatcher to its sibling. A
-            wrong path only prints "failed to bind to target" in the console,
-            and the first move makes the target jump.
-          </li>
-          <li>
-            Send target numbers into the surface's <code>t i i b</code>, from a
-            MIDI button, a <code>umenu</code> or a number box.
+            A further knob is one more <code>pattr</code> chain in the
+            surface, with <code>%s::macro3</code>, one more label in every
+            announcement, and <code>macro3</code> and
+            <code>macroval3</code> in every target.
           </li>
           <li>
             For a hardware knob, cord a scaled <code>ctlin</code> into the
             on-screen knob. What happens on a re-point depends on the
             hardware. An endless encoder in relative mode has no position to
             disagree with: add its increments to the knob's value. A
-            controller that takes feedback (a motorised fader, an encoder's LED
-            ring) needs the new value sent back: the route to take is
-            <code>r toKnob</code> → <code>route set</code> → scale 0 to 1 into
-            0 to 127 → <code>ctlout</code>, since <code>toKnob</code> also
-            carries the knob's label. A plain pot keeps its physical position,
-            so its first move after a re-point jumps unless you add pickup.
+            controller that takes feedback (a motorised fader, an encoder's
+            LED ring) needs the new value sent back: the chain is
+            <code>r toKnob1</code> → <code>route set</code> → scale 0 to 1
+            into 0 to 127 → <code>ctlout</code>, since
+            <code>toKnob1</code> also carries the knob's label. A plain pot
+            keeps its physical position, so its first move after a re-point
+            jumps unless you add pickup.
           </li>
         </ul>
 
         <h4>Worth knowing</h4>
         <ul>
           <li>
-            <code>prepend set</code> also feeds <code>change -1.</code>, so
-            <code>change</code> always holds what the knob shows. Without that
-            cord, after a re-point, a move to the exact value last written to
-            the previous target is swallowed. At the ends of the knob, 0 and 1,
-            that is common.
+            Every <code>pattr</code> here has <code>@invisible 1</code> and
+            <code>@autorestore 0</code>. Without them they join in when you
+            save and load settings: <code>@invisible 1</code> hides them
+            from <code>pattrstorage</code>, and <code>@autorestore 0</code>
+            stops them restoring a saved value at load.
           </li>
           <li>
-            A paste fires no initialisation, so a fresh target's
-            <code>macro1</code> starts at 0. Banging the dial before announcing
-            fixes the first read; the cost is that every selection resends the
-            target's current value to its effect once.
+            A paste fires no initialisation, so the <code>macro</code>
+            boxes of a fresh target start at 0. Before announcing,
+            <code>targetA</code> bangs its dials and <code>targetB</code>
+            asks the plug-in (<code>get 3, get 5</code>). The cost in
+            <code>targetA</code> is that every selection resends the
+            current values to the effect once.
           </li>
           <li>
-            A number no target answers switches the old target off and resets
-            the label, but the <code>pattr</code> stays bound to the old
-            target, and the label "-" is the only sign.
+            Unbinding makes a <code>pattr</code> output 0. After a number
+            without a target the knobs rest at 0, while the displays keep
+            showing the last target. On every re-point the knobs pass
+            through 0, too briefly to see; a controller fed from
+            <code>toKnob1</code> receives that 0 first, and a motorised fader
+            will act on it.
           </li>
-          <li>
-            The parameter name passes through <code>unpack s s</code>: a name
-            with a space arrives cut at the space.
-          </li>
-          <li>
-            The readout works only with <code>live.*</code> targets, and it
-            does not read custom unit strings or enum labels. The binding
-            itself works with any named UI object.
-          </li>
-          <li>
-            Its six bus names (<code>toKnob</code>, <code>fromKnob</code>,
-            <code>fxPatcherScript</code>, <code>macroValues</code>,
-            <code>knobTarget</code>, <code>dialLabel</code>) are
-            <a href="#pattern-buses">global</a>: two surfaces in one Max
-            session share them.
-          </li>
+          <li>The label is a single word.</li>
+          <li>The display does not take custom unit strings.</li>
         </ul>
 
         <!-- ============================================================ -->
@@ -1457,7 +1570,6 @@ et3tPzuUh2xa6KZQIQqZ8Ue9+Grlc7eK
         </ul>
 
         <h3 id="skill">How these examples were made</h3>
-        <!-- [AUTHOR: Claude's draft, to rewrite in your voice.] -->
         <p>
           I built and tested the examples on this page with Claude Code. The
           tools are public as a skill,
@@ -1469,10 +1581,6 @@ et3tPzuUh2xa6KZQIQqZ8Ue9+Grlc7eK
           Max 9.
         </p>
 
-        <!-- [AUTHOR: licence for the patches. The Max library they come from
-             is Apache 2.0; the Playable Ideas page uses CC BY 4.0; the site
-             footer says "All rights reserved". One sentence with the licence
-             link goes here, in the style of the last line of Playable Ideas.] -->
         <p>
           <em
             >Questions, or a use for one of these in your own work?

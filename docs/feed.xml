@@ -6,8 +6,18 @@
     <link>https://noisewrangler.art/</link>
     <atom:link href="https://noisewrangler.art/feed.xml" rel="self" type="application/rss+xml" />
     <language>en-us</language>
-    <lastBuildDate>Tue, 24 Nov 2026 09:58:12 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 17:00:45 GMT</lastBuildDate>
     <generator>Noise Wrangler RSS Generator</generator>
+
+    <item>
+        <title>Max/MSP Tricks for Chance and Control: Ten Patches from the Chaos Conductor</title>
+        <description>Ten Max/MSP patching tricks from the instrument I perform with: probability, random timing, and knobs re-pointed mid-performance. Copy a patch, paste it into Max, try it.</description>
+        <link>https://noisewrangler.art/articles/max-tricks-chaos-conductor/</link>
+        <guid>https://noisewrangler.art/articles/max-tricks-chaos-conductor/</guid>
+        <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+        <category>Music</category>
+        <enclosure url="https://noisewrangler.art/media/max-tricks-chaos-conductor-square.png" type="image/jpeg" length="0" />
+    </item>
 
     <item>
         <title>Playable Ideas</title>
