@@ -105,8 +105,9 @@
 
       <div class="article-content">
         <p>
-          Eleven Max/MSP tips, tricks and patterns taken out of the Chaos
-          Conductor, the instrument I perform with. Each one is cut down to a
+          Eleven Max/MSP tips, tricks and patterns stemming from my work with
+          the Chaos Conductor, the instrument I perform with. Each one is cut
+          down to a
           small example and tested in Max 9.2.2: copy it, paste it into Max,
           play with it.
         </p>
@@ -127,7 +128,7 @@
         </p>
 
         <figure class="shot">
-          <a href="img/chaos-conductor-interface.png" data-zoom-width="2229" aria-label="Enlarge: The Chaos Conductor's performance interface in Max: a routing matrix and a mixer on the left, the virtualised sampler and three effects on the right">
+          <a href="img/chaos-conductor-interface.png" data-zoom-width="2229" data-zoom-alt="The Chaos Conductor's performance interface in Max: a routing matrix and a mixer on the left, the virtualised sampler and three effects on the right" aria-label="Enlarge: The Chaos Conductor's performance interface in Max: a routing matrix and a mixer on the left, the virtualised sampler and three effects on the right">
             <img src="img/chaos-conductor-interface.png" width="2229" height="1090" style="max-width: 1486px" alt="The Chaos Conductor's performance interface in Max: a routing matrix and a mixer on the left, the virtualised sampler and three effects on the right" loading="lazy" />
           </a>
           <figcaption>The performance interface. Left: routing matrix and mixer. Right: the virtualised sampler and effects.</figcaption>
@@ -165,12 +166,13 @@
           </li>
           <li>
             <a href="#positive-poisson">Positive Poisson</a>: a random count
-            of events that is never zero. It counts the events in every
-            sample trigger and in the fishy metro.
+            of events that is never zero. It counts the events in the fishy
+            metro.
           </li>
           <li>
             <a href="#fishy-metro">Fishy metro</a>: an irregular pulse, from a
             clock that dwells on two intervals for a random number of ticks.
+            With the Bernoulli gate, it triggers the samples.
           </li>
         </ul>
         <p>
@@ -192,8 +194,9 @@
           <li>
             <a href="#vst-debounce">VST debounce</a>: keep a dial true to a
             plug-in. A <code>vst~</code> can leave out the last value of a
-            move, and the dial that follows it ends up a bit off; this asks
-            again once the changes stop.
+            move, and a dial controlled by the
+            <a href="#virtualisation">virtualisation</a> ends up a bit off;
+            this asks again once the changes stop.
           </li>
           <li>
             <a href="#virtualisation">Virtualisation</a>: reach many
@@ -209,9 +212,10 @@
         <h3>How to use this page</h3>
         <p>
           Each section shows the pattern, the part of the patch to lift;
-          click it to see the whole example. Click <strong>Copy patch</strong>, then in Max choose File &gt; New
-          From Clipboard (or open a new patcher and Edit &gt; Paste). The
-          example runs as pasted, with its defaults in the object arguments.
+          click it to see the whole example. Click
+          <strong>Copy patch</strong>, then in Max choose File &gt; New From
+          Clipboard (or open a new patcher and Edit &gt; Paste). The example
+          runs as pasted, with its defaults in the object arguments.
         </p>
         <ul>
           <li>
@@ -243,8 +247,8 @@
           it reshapes a rhythm you can neither control in detail nor get wrong.
         </p>
         <figure class="shot">
-          <a href="img/bernoulli-gate.png" data-zoom-width="726" aria-label="The whole example: The Bernoulli gate patch in Max">
-            <img src="img/bernoulli-gate.panel.png" width="620" height="282" style="max-width: 413px" alt="The Bernoulli gate patch in Max" loading="lazy" />
+          <a href="img/bernoulli-gate.png" data-zoom-width="726" data-zoom-alt="The whole Bernoulli gate example in Max: a metro and the p number box above the panel, two pings below" aria-label="Enlarge: The whole Bernoulli gate example in Max: a metro and the p number box above the panel, two pings below">
+            <img src="img/bernoulli-gate.panel.png" width="620" height="282" style="max-width: 413px" alt="The Bernoulli gate pattern in Max: random 10000, / 10000., &lt; 0.5 and sel 1 0 in a column" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -317,8 +321,8 @@ WtHq2Jl7Uq+TbCAR9MyyHU35pDtQBYGYUR0uC9xhlBKjEXcyq+CPngzng
           a time interval.
         </p>
         <figure class="shot">
-          <a href="img/birandf.png" data-zoom-width="1037" aria-label="The whole example: The bipolar random float patch in Max, running: ten bars above and below zero">
-            <img src="img/birandf.panel.png" width="644" height="279" style="max-width: 429px" alt="The bipolar random float patch in Max, running: ten bars above and below zero" loading="lazy" />
+          <a href="img/birandf.png" data-zoom-width="1037" data-zoom-alt="The whole bipolar random float example in Max, running: ten bars above and below zero" aria-label="Enlarge: The whole bipolar random float example in Max, running: ten bars above and below zero">
+            <img src="img/birandf.panel.png" width="644" height="279" style="max-width: 429px" alt="The bipolar random float pattern in Max: random 100000 into scale 0. 99999. -1. 1., with t f f and !- 0. setting the low end" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -363,7 +367,7 @@ XhAc3vicxTWppqL+WyA5cUditJTY4dLWbbjpGdk.xWzRzW8vriGyh9J81A83
         <p>
           <code>!-</code> is the reversed minus: <code>!- 0.</code> computes
           0 − range from a single input, so the range sets both ends of
-          <code>scale</code>'s output. In the picture, the toggle draws a
+          <code>scale</code>'s output. In the whole example, the toggle draws a
           value every 250 ms and the bars hold the last ten, above and below
           zero; change the range and the display follows it.
         </p>
@@ -387,8 +391,8 @@ XhAc3vicxTWppqL+WyA5cUditJTY4dLWbbjpGdk.xWzRzW8vriGyh9J81A83
           first step inside the <a href="#weighted-draw">weighted draw</a>.
         </p>
         <figure class="shot">
-          <a href="img/normalize.png" data-zoom-width="965" aria-label="The whole example: The normalise patch in Max">
-            <img src="img/normalize.panel.png" width="791" height="586" style="max-width: 527px" alt="The normalise patch in Max" loading="lazy" />
+          <a href="img/normalize.png" data-zoom-width="965" data-zoom-alt="The whole normalise example in Max" aria-label="Enlarge: The whole normalise example in Max">
+            <img src="img/normalize.panel.png" width="791" height="586" style="max-width: 527px" alt="The normalise pattern in Max: zl.sum, a switch between two vexpr branches, and one exit" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -452,8 +456,8 @@ AsaklEbvCoMkhX+GgRx2xZJrwf2.aI27bciFUM+e+XKX+pe+emNR7sB
           <a href="#weighted-draw">weighted draw</a>.
         </p>
         <figure class="shot">
-          <a href="img/cumulate.png" data-zoom-width="929" aria-label="The whole example: The cumulate patch in Max">
-            <img src="img/cumulate.panel.png" width="710" height="406" style="max-width: 473px" alt="The cumulate patch in Max" loading="lazy" />
+          <a href="img/cumulate.png" data-zoom-width="929" data-zoom-alt="The whole cumulate example in Max" aria-label="Enlarge: The whole cumulate example in Max">
+            <img src="img/cumulate.panel.png" width="710" height="406" style="max-width: 473px" alt="The cumulate pattern in Max: t b l b, iter, t b f, accum 0. and zl group" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -512,8 +516,8 @@ o+KSpvaPmNGFRptqp+a10oR5g292vwDPL
           several things with a bias you can change while playing.
         </p>
         <figure class="shot">
-          <a href="img/weighted-draw.png" data-zoom-width="1660" aria-label="The whole example: The weighted draw patch in Max after about 300 draws with the weights 1 2 3 4: the four bars rise in that proportion">
-            <img src="img/weighted-draw.panel.png" width="841" height="452" style="max-width: 561px" alt="The weighted draw patch in Max after about 300 draws with the weights 1 2 3 4: the four bars rise in that proportion" loading="lazy" />
+          <a href="img/weighted-draw.png" data-zoom-width="1660" data-zoom-alt="The whole weighted draw example in Max after about 300 draws with the weights 1 2 3 4: the four bars rise in that proportion" aria-label="Enlarge: The whole weighted draw example in Max after about 300 draws with the weights 1 2 3 4: the four bars rise in that proportion">
+            <img src="img/weighted-draw.panel.png" width="841" height="452" style="max-width: 561px" alt="The weighted draw pattern in Max: p normalize and p cumulate on the left, random 10000 and / 10000. on the right, then vexpr, zl.sum and the index" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -617,7 +621,7 @@ BNSgn1Qgl4c+3+GLRcwI
           In the example, pick the weights with one of the three lists, then
           start the toggle or click the button. <code>p distribution</code> is
           the example's helper: it counts the draws per index and graphs their
-          shares, which tend to the normalised weights. In the picture, after
+          shares, which tend to the normalised weights. In its capture, after
           about 300 draws with <code>1 2 3 4</code>, the four bars rise in
           that proportion.
         </p>
@@ -649,8 +653,8 @@ BNSgn1Qgl4c+3+GLRcwI
           the count.
         </p>
         <figure class="shot">
-          <a href="img/positive-poisson.png" data-zoom-width="1566" aria-label="The whole example: The positive Poisson patch in Max">
-            <img src="img/positive-poisson.panel.png" width="1490" height="755" style="max-width: 993px" alt="The positive Poisson patch in Max" loading="lazy" />
+          <a href="img/positive-poisson.png" data-zoom-width="1566" data-zoom-alt="The whole positive Poisson example in Max" aria-label="Enlarge: The whole positive Poisson example in Max">
+            <img src="img/positive-poisson.panel.png" width="1490" height="755" style="max-width: 993px" alt="The positive Poisson pattern in Max: a Uzi loop with two accum boxes, the test of s against u and t b break; on the right, clip and the expr for the first probability" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -725,9 +729,10 @@ ZnotiMDVSg4I8UDTcRNsaF9yRPeIEu44+GrX4MpA
         <h4>Worth knowing</h4>
         <ul>
           <li>
-            <a href="#pattern-order">Firing order</a> is the whole algorithm.
-            Each pass must test s before
-            adding the next p, and <code>t b b</code> states it. With two plain
+            The algorithm depends on
+            <a href="#pattern-order">firing order</a>: each pass must test s
+            before adding the next p, and <code>t b b</code> states it. With
+            two plain
             cords from Uzi's outlet, the boxes' positions decide the order: p
             is added first and every draw comes out one too low.
           </li>
@@ -752,8 +757,8 @@ ZnotiMDVSg4I8UDTcRNsaF9yRPeIEu44+GrX4MpA
           irregular pulse, shaped by the interval, the factor and the two λ.
         </p>
         <figure class="shot">
-          <a href="img/fishy-metro.png" data-zoom-width="1510" aria-label="The whole example: The fishy metro patch in Max">
-            <img src="img/fishy-metro.panel.png" width="1420" height="910" style="max-width: 947px" alt="The fishy metro patch in Max" loading="lazy" />
+          <a href="img/fishy-metro.png" data-zoom-width="1510" data-zoom-alt="The whole fishy metro example in Max" aria-label="Enlarge: The whole fishy metro example in Max">
+            <img src="img/fishy-metro.panel.png" width="1420" height="910" style="max-width: 947px" alt="The fishy metro pattern in Max: the tick loop at the top, and two inner panels, time factor switch logic and delay logic" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -915,8 +920,8 @@ qKOlWubnd2qwTUcBUkmdLoYChuByVTmQHUqaphCMIQQcxj7o+3+C0W+ix
           ignores the mouse and shows the glided value."
         </p>
         <figure class="shot">
-          <a href="img/glider-dial.png" data-zoom-width="890" aria-label="The whole example: The glider dial patch in Max, mid-glide: the Gain dial is blue up to the glided value 50 and yellow from there to the target 127">
-            <img src="img/glider-dial.panel.png" width="733" height="410" style="max-width: 489px" alt="The glider dial patch in Max, mid-glide: the Gain dial is blue up to the glided value 50 and yellow from there to the target 127" loading="lazy" />
+          <a href="img/glider-dial.png" data-zoom-width="890" data-zoom-alt="The whole glider dial example in Max, mid-glide" aria-label="Enlarge: The whole glider dial example in Max, mid-glide">
+            <img src="img/glider-dial.panel.png" width="733" height="410" style="max-width: 489px" alt="The glider dial pattern in Max, mid-glide: the Gain dial is blue up to the glided value 50 and yellow from there to the target 127; below it, pack 0. 0. and line 0. 0." loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -973,7 +978,7 @@ RUrKU+AJvEWT7.orsjaoB.qi5SppxUE2Cdal5SpcXvoj7.s8baDfKgBtEP01
 </code></pre>
         </div>
         <p>
-          The two <code>live.dial</code>s share exactly the same rectangle.
+          The two <code>live.dial</code>s share the same rectangle.
           The bottom one feeds <code>pack 0. 0.</code> and
           <code>line 0. 0.</code>, which drives the top one. The top dial has
           <code>ignoreclick</code> on and a transparent needle and text. In the
@@ -1009,72 +1014,72 @@ RUrKU+AJvEWT7.orsjaoB.qi5SppxUE2Cdal5SpcXvoj7.s8baDfKgBtEP01
           routing matrix of the Chaos Conductor.
         </p>
         <figure class="shot">
-          <a href="img/matrix-cursor.png" data-zoom-width="2242" aria-label="The whole example: The matrix cursor patch in Max">
-            <img src="img/matrix-cursor.panel.png" width="2136" height="951" style="max-width: 1424px" alt="The matrix cursor patch in Max" loading="lazy" />
+          <a href="img/matrix-cursor.png" data-zoom-width="2242" data-zoom-alt="The whole matrix cursor example in Max" aria-label="Enlarge: The whole matrix cursor example in Max">
+            <img src="img/matrix-cursor.panel.png" width="2136" height="951" style="max-width: 1424px" alt="The matrix cursor pattern in Max: the cursor position on the left, the three dials and the grid in the middle, the feedback and the jit.matrix store on the right" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
           <button class="patch-copy" type="button">Copy patch</button>
           <span class="patch-hint">then in Max: File &gt; New From Clipboard</span>
           <pre hidden><code>----------begin_max5_patcher----------
-2589.3oc2bs0aaiiE989qfq2fAsXsyJRpqYv.r+AVrusuTTTnHSaqVYICJ5b
-YFj+6KIkr0gNRVhIxJt6fooTTphmyG+34Foxe8Izr6KdhUN6NzW+DB8Wx+n6
-Qdsts7h3jetlWrOeorO775NWmTjUvq+WI+Oma87lenoeSqlNwg5Ve6vanfuj
-wguRcGV+Z8MdqoJgbVRAmsXWbNKaVc+aieJIKtTolyLuQwRlrSm5Ky2uMMOi
-IJABlruh8h5NO7f6hEIaRyW+cNKQzHuAd2V+DHLEz10w43E9XYaCoVitLknq
-0lWj+3k4sOaTofE2+iEjnC5PVZNKQ9JTxAsEENoX6Vl7tijNho3FkgD1zF60
-z1M7DcTvdR8Nl8eiy1yPqXrkJhERTfVlFmgdbCKGImLRW8rbDQecarfm9Thf
-m8M4CnDfrmmYA3Dz1LeN6Q4MaCG7aCGN.NU8HddGqADlMyP65.phbfHUCe.R
-GHjNPpzUnOeSJF8G+A5lTxWP+1uotlVcsa80q7P+M40q7+BRnfv6iyWaCNQa
-CmteuPTjOX9xYwoiBD.q3waYBF+6r736yX8y3fvHkBfNWilUixvUdJ1NRRqJ
-u6YIIy6tgs7GbDf+D32O+Ye9OJRyQTanCtyl.6GN3Fg2uYJL.Lw5zgNIMW70
-boI6xuYiVQl.sxyfi1L8DDLLsBXvyFUyoMm.jKu5RozF1HND30qoepaG5a8T
-HJNeookdoJIGkRT49cL9thRoOw9vhUE4hUwILfdn5pL8O0ccjdUCZhToBNEj
-bfyeO.Y.Xwh1A57u0.BJYOurfeGR7XkKxRo6wGXn35afjWvkWslmt72U19QO
-n8rV4MkmJXk5dSXYYZflyhWVhREHke2asgi0Fbkk9.6V0XMX.iLHCkqxJhE8
-5u.edv2GZ1DDfhqW2wmTF+.a42iERrW59i0zp7Hlflog3hUM8.ktz7TgBPNJ
-FxvSqaTOHs83uRoLdnrh704x1ULzr8aO3U13o1JmYjOQikFiaVrzLHWi6Vto
-fK5eDpmtZSD2K0iRwyU9wqt8K5+5kZj8gX9ICfEtn+0i6ASA3+a3d7hGOCwi
-9dIdc75GIVm5sObJm6ubTt.uOBycP5g9AOCAA+dIHcN.0.qSOTDbOTjp2+vI
-Id1k4.8xmdIEZ2I.2e5A6h+IZMSniOvA4Xgx6eUn7Pm7TnCe+n9U9pLiP+KI
-oe8ZFuDQrP+as1BaYkkwqYsA.jKC..KhfGAVrIR+.PY8L+MXzMDUninarIQw
-vQHy4yZg7GohuWkYvaOiYu.HqHX.rhTwsUCJBizlloDTHx0BfIZD.FuA45H8
-XxJlsOuukNxH2MDTdRXpKtCoNC6TUx6fgDMYxwlDLvNWGKnv3vlHY78ADI5f
-VPIWLYiVOFUeZL7gzZElv.FQm5L6ocbUMHwn+gpR8eA8OQgVMwStJf.hm2nh
-AtVgAT6v.uKNMf35XmA.UjDR5upnNR6lN2V8+1fAASQEY.0eOj.bQRGPcGqR
-bEIyjnpLKyQE4HVbxlpRsfJ3njrzjeNPk9OKxYKRJxE7hrxosZTfvDAaPU2k
-lj+LJ8nbn58b6PWaMw1UX9krsEK1bLevottlf0A.jxGG0eUME6445RtUUsth
-pKz613cnZBjtPbRRjtTd5xyoKl275h2cZc6TaKHWh+2h9O75cGSU.P0sJVoe
-LU4+5eoVaaWKM33bE0GersyoSaFkO898kKzh5BtclsbtLlsLR8Ez1e.g.yQ+
-cmE1j3WdgfsPO4NAKYMpgITKg410i4JmEAy0zMmEzCTLmEXaTWUhRSg1R.Iy
-Axkg.2hutzV8plWsD6w3TwAktjkurzF0VUr7IYqvBgYv2jhBFOfYYkPdGJt7
-mZKAkhBtUL4JSOSfVBiuh.RNEGQG.U9v1fbvlXhTx3RGveNsIhqbazaizJmr
-YWu.R6QU0om2Cyo2IckvpRGEsS5NPgBeDV7KGgf0crHCr.GfC3ADFZ4axdtL
-v0OrPMbZMaShuW+AaHE66NcW+JkgM0D7vbziohMRoAI+yN4eIJPwOTjtTFAw
-wieSVQwNahYs5UM0grBhDyc.lLdT8Fm5PVkJFjKcsjSOD6BFPPQ63rcRmkp7
-4dK1XHyOWKygLQ5o9Y4OXfSQCHmvikXOcctzJXU5UMniA.qNNAGwW0Ep55WB
-fMrItkWe7.9Z6RVuSQTKOzOu6y+Tqk4mPAm6hWsZXmLxsSY9Xnw9FmAXZ.wy
-MxAG46DD1g6.313ZD4vS6xpN+EMnoOwy3e6yu5QvGdh9HYJKa06RzAaxaJ3o
-RqQB4Mh4qkwm1.f.9Sq6iWygMYbJScVZYSkW0W7QLUClZT4CNyNyVWGEeEn3
-gfjAhFvAkzEQFR8lZwbkaf2qBCR5GvgzaHQxW0TDPjO3nUACi1COv3gjx4aA
-X.fANrk1cCLxTulDfAl6.DX7FHvLjCEPaN37AAQG5BhcHnWnQYJaJvl.+NHM
-CMHZ8AcXxWNwwWEkTJpiCzdz.qnzGxJtqDryXmT7raCz3uiUkX2niPlaHwhT
-aUYJckTKynNp32Pr0Ww7diEF3chdSfEMCqXfxCNnMl88.MuSKZjqChE7qEv8
-WFSZWGfGFSBO9kmAQuKsMs2cjFWGV0jvGtU1m2P2hlOnnQnWcqcge5SW4qcu
-N.OrCfjAQuQcsKnXxR8uoPTvxI6d4KXpqQpOD32dpw1h1pxVQTlWqxyOrr6N
-ziahE5RJK1vYG1Za01o86GbqBdFUwGreu1p9PfmfuPKifHZ1qMZniE6FCJsT
-uM8BVNZUJuTf9LOc8FwWlW8AXViJHg7GUEi+Pw1avjOoe8ZBh4GdsVxUcCp+
-EqTjlGKRKxAzeiOeQzIGs6h87DiOAySiyE0c4ssRBvVIAvT7FKI3324a8I7t
-eIfLxRfmsB.8hAAd8KAFAFLZz.hEz.irUGeLfNPI3hQCHCT.FaZfqEyAlmfm
-wPBNoVx8IDsriYigT758ptOAw33GOZqGnsSF1ltTuoLfMlJJ5Vui9rC63zp+
-pucmV0B7ESKn8oEpuh61TChiysAdVpGi8Jyiaj3f3BzQlNZTgjSjfyyG7vle
-l7F8a7dN82jJsqYtWfk6sr98DYhLYxD7Ky4MCztNQC.nclLk5zsZpeEyGnAv
-CakuLhWi9sWyF6Ul9mm5fmRYwFiDjQODNpMidvHyuf6X2.3WgtsxuBbHuW9E
-8Rwuv1yutbQo61+TbSlcjwdzI1L53wdzcrYzGI5swtt1O+Nvqc6mAAua6mtW
-J9Mwd98XKKgC2yqgK1lsjNhFA1xqN52KDbxP.uGuAEao2XGZo6axsLEbXOiN
-o69UB+OrYNifi7wsOS3iGhRDLxJQjEVXBGYyauJ+wyM3Qm3F3zZBFua2CLdY
-0nnF5Yai+gtz758nUNsjWbLt5Yb1Co0OaUGw7jMoBVhXOWebvdxuhhp+8bHO
-eeZ0uKDTp5LccV0GTxcUGNOcEZ+zK+Of0YtRH
+2588.3oc2bs0aaiiE989qfq2fAsXsyJRpqYv.r+AVrusuTTTnHSaqVYICJ5b
+YFj+6KIkr0gNRVhIxJt6fooTTphmyG+3gmKT4u9DZ18EOwJmcG5qeBg9K4ez
+8HuV2VdQbxOWyK1muT1GddcmqSJxJ30+qj+mysddyOzzuoUSm3Pcquc3MTvW
+x3vWotCqes9Fu0TkPNKofyVrKNmkMqt+swOkjEWpTyYl2nXIS1oS8k462llm
+wDk.AS1WwdQcmGdvcwhjMo4q+NmkHZj2.uaqeBDlBZ653b7BerrsgTqQWlRz
+0ZyKxe7x71mMpTvh6+wBRzAcHKMmkHeEJ4f1hBmTrcKSd2QRGwTbixPBaZi8
+ZZ6FdhNJXOodGy9uwY6YnUL1REwBIJPKSiyPOtgkijSFoqdVNhnutMVvSeJQ
+vy9l7ATBP1yyr.bBZalOm8n7lsgC9sgCG.mpdDOui0.BylYncc.UQNPjpgO.
+oCDRGHU5JzmuIEi9i+.cSJ4Kne62TWSqt1s95Udn+l75U9eAITP38w4qsAmn
+sgS2uWHJxGLe4r3zQABfU73sLAi+cVd78Yr9YbPXjRAPmqQypQY3JOEaGIoU
+k28rjj4c2vV9CNBveB76m+rO+GEo4HpMzA2YSf8CGbiv62LEF.lXc5PmjlK9
+Ztzjc42rQqHSfV4YvQaldBBFlVAL3Yip4z1l.jKu5RozF1HNDrqWS+T2Nz25
+oPTb9RSK8RURNJknx86X7cEkx8D6CKVUjKVEmv.5gpqxz+T20Q5UMnIRkJ3T
+PxAa96AHC.KVzNPm+sFPPI64kE76PhGq1hrTt83CLTb8MPxK3xqVySW96Ja+
+nGz6rVsaJOUvJ08lvxxz.MmEurDkJPp8cu0FNVavUV5CraUi0fALxfLTtJqH
+Vz69E3yC99Pyl.GTb851+jx3GXK+drPh8xs+XMsJOhInYZHtXUSOPoKMOUn.
+jihgz8z5F0CRaO9qTJiGJqHectrcECMa+1C6Ja7TakyLxmnwRiwMKVZ5jqwc
+K2TvE8OB0SWsIh6k5Qo34p8wqt8K5+5kZj8gX9ICfEaQ+qG2CFBv+2v83EOd
+FhG88R7530ORrN0ae3TN2e4nbAdeDl6fzC8CdFBB98RP5b.pAVmdnH3dnHUu
++gSR7rKxA5kO7RJztS.t+vC1E+SzZlP6efCxwBk2+pP4gaxSga36G0uxWEYD
+5eII8qWy3kHhE5eq4VXKqrLdMqM.fbY..XRD7HvjMQ5G.Jqm4uAitgnbcDci
+MAJFNBQNeVKj+HU78pHCd6QL6E.YEACfUjJtsZPQXj1zLkfBQtV.LQi.v3Mn
+sNROFrhY6yu2RGQj6FBROILzE2gjmgcpL4cvPhlL4XS.FXmqiETXbXimL99.
+hDcPKnjKlrQqGirOMF6gzZFlv.FQm5L6ocbUNHwn+gJS8eA8OQgVMwStJf.h
+m2nhAtVgAT6v.uKNMf35XmA.kmDR5uJoNR6lN2V8+1fAASQFY.4eOj.1hjNf
+7NVE3JRFIQUZVliJxQr3jMUoZAUvQIYoI+bfJ8eVjyVjTjK3EYkSa1n.tIBJ
+PU2olj+LJ8nbn58bUnqslX6RL+R11hEaNFO3TmWSv5..R4ii5Oqlh87bcJ2p
+xVWQ0E5pMdGpl.oSDmjDoSkmN8b5j4MuN4cml2NUYA4R7+Vz+gWWcLUB.U2p
+Xk9wTo+q+kZsUtVZvw4JpO9XamSm1LRe586KWnE0Eb6La4bYLaYD5Kns+.bA
+li96NKrIvu7BAagdxcJpmPP6ZlQrc8XtxYQvbMcyYA8.EyYA1F0UEnzDns9D
+PvbfXYHvR70k1pW07pkXOFmJNnzkr7kk1n1pjkOIkBKDFAeSHJX7.lkUB4cn
+3xepsDTJJ3VwjqL8LAZIz+JBH3TbDc.T4CkA4fMwDojwka.+4zFOtxsQuMBq
+bxlc8BHs6UUm67dXN8N4VIrpvQQ6jaGnPgOBK9kify5NVDAVfCXC3A3FZ4ax
+dtzw0OLWMbZMZShuW+NaHE66NspekR2lZbdXN5wTwFozfj+Ym7uDEn3GJRWJ
+8f33wuIqnXmM9rV8plZWVAdh4N.SFOpdiSsKqRECxktVhoGhcACvoncb1N4l
+kp34dK1XHyOWKygLQtS8yxev.mhFPLgGSwd55boUvpvqZPGC.VcbBNhupKT4
+0uD.aXSbKu93A701krdmhnVdned2m+oVSyOgBN2EuZ0vNomamx7wPi8MaFfo
+ADO2HGbjuSPXGaG.KiqgmCOsKq57Wzfl9DOi+sO+pGAe3I5ijorrUWknC1j2
+TvSkViDxaDyWK8OsA.A7mVqiWygMYbRScVZYSlW0W7QLUClZTwCNyNyVWGIe
+En3gffAhFvAkzEQFR9lZwbkaf2qbCRtOfCoWWhjupovgHevQqB5FsGdf9CIk
+y2Bv..CbXKs6FXjgdMI.CL1AHv3MPfYHGJf11fyG3DcnKv2gfdgFkoro.aB7
+6fzLTmn0GzgIe4DGeUjRonNNP6QCLiReHq3tRvNiJo3YWAz3uiUkX2niPlaH
+whPaUQJckjKSiC6MD7vCk48FSLv6D8l.KZFVw.oGbPEl88.MuSKZjqChE7qE
+v8WFSZWGfGFSBO9kmAQuKsMs2smFWGV0jvGtU1m2PKQyGj2Hzqt0tvO8oq70
+tWGfG1APxfn2nt1EjLYo92jHJX5jcu7IL00HzGB7aO0nrnsprUDk40p77CK6
+tC83lXgNkxhMb1gRaqJm1ueXaUvynR9f80Zq5CAdBpnpgSDM0ZiF5XQ0XPok
+5xzKX4nUo7RA5y7z0aDeYd0GfYMpfDxeTkL9CIauAS9j90qIHle30ZIW0MH+
+WrRQZdrHsHGP+M97EQmbztK1ySL9DLO0OWT2o21JI.akD.Cwarjfiemu0mv6
+9k.xHKAd1J.zKFD30uDX3XvnQCHVPCLhVc7w.5.kfKFMfLPAXroAtVLGXdBd
+FCI3jbI2mPzREyFCo300ptOAw33GOZqGnsSF1ltTWTFPgohht063d1gcbZ0e
+02tSqZA9hoEz9zB0WwcapAww41.OK0iwdk4wBINHt.cjoiFYH4DI377AOr4m
+IuQ+FumS+MoR6Zl6EX4dKqeOQlHSlLA+xbdy.sqSz..ZmISoNsTS8qX9.M.d
+Xq7kd7Zzu8Z1Xuxz+7TG7TJK1XjfL5tvQsYzCFY9ErhcCfeE51J+Jvg7d4Wz
+KE+BaO+5x4kta+SwMQ1QF6QmXyniG6Q2wlQejn2FUcse9cfW61OCBd21OcuT
+7ah876wVVBG9NuFaw1TR5HZDnjWczuWH3jg.dOdCx2Ruw10R22z1xTvg8L5j
+t6WI7+vl4LbNxG29LgOdHJQvHqDQVXgIbjMu8p3GO2fGcx1.mlSv3c6dfwKq
+FE0POaa7OzolWWiV4zRdwQ+pmwYOjV+rUcDyS1jJXIh8b8wA6I+JJp92yg77
+8oU+tPPopyz4YUePI2Uc37zYn8Su7+T.iqbB
 -----------end_max5_patcher-----------
 </code></pre>
         </div>
@@ -1116,19 +1121,21 @@ eeZ0uKDTp5LccV0GTxcUGNOcEZ+zK+Of0YtRH
         <h3 id="vst-debounce">VST debounce</h3>
         <p>
           The note in my original patch: "Some VSTs don't make the last update
-          in valuemode 2". This re-asks the plug-in for the parameter 100 ms
-          after a burst of changes stops.
+          in valuemode 2". A <code>live.dial</code> controlled by the
+          <a href="#virtualisation">virtualisation</a> then ends up a bit off.
+          This re-asks the plug-in for the parameter 100 ms after a burst of
+          changes stops.
         </p>
         <figure class="shot">
-          <a href="img/vst-debounce.png" data-zoom-width="1544" aria-label="The whole example: The VST debounce patch in Max: the debounce on the panel, and at the top right the last messages a vst~ would receive">
-            <img src="img/vst-debounce.panel.png" width="920" height="463" style="max-width: 613px" alt="The VST debounce patch in Max: the debounce on the panel, and at the top right the last messages a vst~ would receive" loading="lazy" />
+          <a href="img/vst-debounce.png" data-zoom-width="1544" data-zoom-alt="The whole VST debounce example in Max: the debounce on the panel, and at the top right the last messages a vst~ would receive" aria-label="Enlarge: The whole VST debounce example in Max: the debounce on the panel, and at the top right the last messages a vst~ would receive">
+            <img src="img/vst-debounce.panel.png" width="778" height="463" style="max-width: 519px" alt="The VST debounce pattern in Max: t b l, delay 100, v lastVstCommand, unjoin 2, prepend get and s toVst in a column" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
           <button class="patch-copy" type="button">Copy patch</button>
           <span class="patch-hint">then in Max: File &gt; New From Clipboard</span>
           <pre hidden><code>----------begin_max5_patcher----------
-1907.3ocya0ziZiCF997qvhSsR.JeQHL6oU64sW1U8xpUUNIFHyDhircXloq
+1919.3ocya0ziZiCF997qvhSsR.JeQHL6oU64sW1U8xpUUNIFHyDhircXloq
 59aescBXGv.wIA5VoVYbRr86ied+zt+ySfIw32QzIOC9qm.f+g+WYO7eKaCl
 jkxaOIASPyJgEn7ISq6eG78jbHU7kSZ8fhpcYE4Hl3Itp9vUrlNcZ5rDxR1l
 Ur4aDTBqYAv+yxEyadCvBWmisCVo52Kh2V17uaFq3MI3bLQMJNyWrX5glgpV
@@ -1146,31 +1153,31 @@ gXG8fsSpK3g921LIeRdVHRfuzQg563BzrDtWSBNm1Ag6nCFxGfr6QXEZw54u
 9YqsVuTNtXSAucc1EM8NwvKxCmtIhZeCOktESXcZbZP2ZfWxWZXLRomb9XXG
 sZVNL1btSWPkSErrkruao7Eno8sTyasqA0OKjQNCwjzsluQpTpFppiandjzO
 LkGmyUdl6nD1l9b6ZFHGvKq4DRsPvmbl494mAoD3FtQYvZdzQf03iYPMZNl7
-bzvZMlRzpgwTJgud6vITpAuB74v8cHJcWMVypf9ElQ2D6BLCMSF8tEa1HXxV
-PRcLu.BhxfDFUlLjbjdVt2mwe..yywdZ6rok4LAo2mr4zBMw2Q0uefcjAIpr
-2lnPZDpinxmf.gcYvlbbLLWjV3uCe+y2CYVOwFu.udq.Hk45.vsPveEgJofu
-TmJ78xwPKwUKOD2n96YHthNimo9Lpa2034bb7WuOLW8ZODbkDKLjZYvRUHlZ
-oY53MfnMS1kZsK.ACng9Se9PgP.BkgrB9upMOTW1swBA8czqdiF2ewxASLHc
-mWPtLuvoGNBB8MFFdf+fx27AwbDPmsLmOvUjZ1xFL2owVDg6z.W.ZvUvmxQq
-Y.IlNZlPCWYLXSOuAFBAOm2YD9p.YA8Q75x7+6ZjD2HVzHMiItd5tG6cca5E
-NrlK2aMgC7b3X3hwp9LsDW83sCZ0rO02zTD2VBB1pLHAMYnSRSlWfVzGJeTf
-NN4YLD5d6F06mlazVEs3+KdQkQSINQ.abfV6jjJhaTXM74SN+IdT0b1ffYfp
-Ks1Ehr9fW36Rc.CFmHrkpGamQ+XW24MLL+0iw4ikcCc+rCyLYOj7KEmsYQ+6
-4y0+fg5fnkjqU3B6y0b5.f.QtCVAAz7rDDmyeOfA8.vervv5phKb2ELCDhCb
-r82LlJBsSm9AnHPUN35PMWZNrD9GAbtKhu14iF48.D+DTt4y63kL1bwCiywI
-GqJUh3vQTBDA+l7mNpG+VVJaqnuUNpWZKJayVgD6troyszDBNOWy3+9y5QbG
-FNTb4ekjophp9ka3HFcaswfqgcBVsgiIz74E1gMRcmStqzB1YoWu7TYaXbus
-ExpyoguFQY6QoSAbNMhJKMFkwctCnLBBtSduRZxaVVGkhCd3GsbczvkfHMLJ
-xYXI6rclHNGaqb3NDkB2f.v5PYpcpOETVIxwCrlvYWBL4vkq3WjsjfFmoCfD
-D3UTISVYg0nTf3ZJMdWvKMDwWuXZ5H3YH0SRlImCWbx0USNMhtUvGkmrahNy
-W+V+TeMqNxyS4zkrBHKimrT6O3vkm.z1rztrzRdbBLp1ASD4N+PnsgNJK5qV
-0t6Kt4asL3zQYH3jOX.ycfsy8hwatWX6bGNdycnsy8xwYtO4Ho6zzexIrLFq
-.0I60qUf6vWAmKO2bK3B5IGuimOvkyYEA+BqImKadQyLh6pHsvHOo+AA0mVS
-1tuaeZ43rW.C80jDGU0AibOo+gSltwh8Fhod01FASKK6EQxabV.8eCWulB2C
-MrqL9WcUok99XX4y3.1k0gVR2iy5vv.ZKd3NDcROeULMK0yj6B86FpNzvktA
-Jc3P24+LAjVozeeXtWaJttJ0wbQFGNy4iWWVE5oJCtPH3vxx8HBs96EqBdVI
-uHqz6poOUeOYj+Rlf5DBZeVy6V2AjvyJfwSInhHS688v5HKk+WifTTkUuIHj
-5IxbcD4GSKqu6+xzjd5G+G.eab7C
+bzvZMlRzpgwTJgud6vITpAuB74v8cHJcWMVypf9ElQ2D6BLCMSF89AwHOq.k
+vSNloIFcf.ffIaAI0wACHHJCRXTYBRxQ+YIeHi+..lm28z1YXKyiBRuOY3oE
+thuipe+.6HHRjZuMQlzHTGQkOAABa0fM43XXtHUweG99muGxrdxNdAd8VoPJ
+y0Akagf+JBURAeoN836kyhVhqVtItQ82aQbEcFO68YT2taEfywwe89vb0qGQ
+vUR1vP5lAKUgcpk5oi2.h.MYWp0tEDLfF5O84CEGAHTFxJ3+p17Pco3FKDz2
+QuhNZb+EKGLwfzcdA4x7Bmd3bHz2Xn4A9CJGzGDyQ.c1xb9.WQpYKavbmFaQ
+DtSCbAnAWAeJGslAjX5nYBMbkw.P87FXXE77fmQ3qBjEzGwqKqIPWit3FwmF
+oYLw0S28XuqkSuvg0b4dqIbfmWGCWLV0rok3pGCdPql8olmlhB2RPvVkAInI
+CcRZx7Bzh9P4iBzwIOigU2a2nd+zbi1pPF+ewKpLZJwoDLvPsabbREwRJrP9
+7ImSEORaNCQvVP0kf6BQaevy7codgAiST2RUlsynerq6bIFl+5w37wxVhtu2
+gY5rGR9kh81rn+8745evPcZzRx0Jvg84jNc.PfHeBqf.ZdVBhy4uGvfdP4OV
+XXcUwEtiClABwAS19aFSEg1oX+.TDnJmdcn1LMGpB+i.N2EwW6bTi7d.heBJ
+274h7RFat3gw43jiUuJQbHJJAhfeS9SG0ieKKksUz2JG0KsEksYqPhcW1z4V
+ZBAmmqY7e+Y8HtqCGJB8uRxTUaU+RPbDits1Xv0vNAq1vwIZ9bE6vFotyI2U
+ZA.szqWdprMzt21BY044vWinr8nzo.NmFQkkKix3N2ATFAA2Iu+IM4RKqsRw
+AO7iV9OZ3RPjFFE4LrDf1NSD6yDKql3NDkB2f.v5PYpcpOETVIx6CrlvYWBL
+4vkv3WjsjfFmoCfDD3UTISVsg0nTf35LMdWDLMDwWu.a5H3YH0SRloLtu1Wq
+M4zH5VAeTdBvI5Le8aGT80w5HOOkSWxJfrLdBTs+fCWxBPayR6xRK4wIvnZG
+fQj67Cg6F5nrnuZU6tu3lu0xfSGkgfS9fAL2A1N2KFu4dgsyc33M2g1N2KGm
+49jittSS+ImDyXrBTm.XuVAtCeEbt7bysfKnmb7tf9.WNmUX7Krlbtr4EMyH
+tqhzBi7j9GDTeZcZ69t8oknydALzWSRbTULLx8j9GNY5FK1aHl5UfaDLsrrW
+DIuwYAz+Mb8ZJbOzvtx3e0UkV56igkOiCXWVGZIcONqCCCns3g6PzI87Uwzr
+TOStKzuan5fDW5FnzgCcm+yDPZkR+8g4dso35pTGyEYb3LmOdcYUnmpL3Bgf
+CKK2iHz5uWrJ3Yk7hr5uql9T88oQ9KYBpSHn8YMuacGPBOq.FOkfJhLs22Cq
+irT9egBRQUV8lfPpmHy0QjeLsr9+i.xzjd5G+GLuulzN
 -----------end_max5_patcher-----------
 </code></pre>
         </div>
@@ -1186,7 +1193,7 @@ uHqz6poOUeOYj+Rlf5DBZeVy6V2AjvyJfwSInhHS688v5HKk+WifTTkUuIHj
           where it would go, above the last 10 messages it would receive. Drag
           the value box fast: a stream of commands, then a single
           <code>get</code>. The <code>3 0.0000</code> and <code>get 3</code>
-          in the picture come from the initial value sent when the file loads;
+          in the capture of the whole example come from the initial value sent when the file loads;
           a pasted copy starts empty.
         </p>
         <h4>Worth knowing</h4>
@@ -1221,8 +1228,8 @@ uHqz6poOUeOYj+Rlf5DBZeVy6V2AjvyJfwSInhHS688v5HKk+WifTTkUuIHj
           <a href="#virtualisation-use">Using it in your own patch</a>.
         </p>
         <figure class="shot">
-          <a href="img/virtualisation.png" data-zoom-width="1428" aria-label="The whole example: The virtualisation patch in Max: the controls at the top, the surface and readout panels below">
-            <img src="img/virtualisation.panel.png" width="1253" height="937" style="max-width: 835px" alt="The virtualisation patch in Max: the controls at the top, the surface and readout panels below" loading="lazy" />
+          <a href="img/virtualisation.png" data-zoom-width="1428" data-zoom-alt="The whole virtualisation example in Max: the controls at the top, the surface and readout panels below" aria-label="Enlarge: The whole virtualisation example in Max: the controls at the top, the surface and readout panels below">
+            <img src="img/virtualisation.panel.png" width="1253" height="937" style="max-width: 835px" alt="The virtualisation pattern in Max: two panels, the virtual surface above and the virtual readout below" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -1406,13 +1413,13 @@ et3tPzuUh2xa6KZQIQqZ8Ue9+Grlc7eK
 
         <h4>The targets</h4>
         <figure class="shot">
-          <a href="img/virtualisation.targetA.png" data-zoom-width="1019" aria-label="Enlarge: Inside p targetA: the target part on the panel, and a low-pass filter below it">
+          <a href="img/virtualisation.targetA.png" data-zoom-width="1019" data-zoom-alt="Inside p targetA: the target part on the panel, and a low-pass filter below it" aria-label="Enlarge: Inside p targetA: the target part on the panel, and a low-pass filter below it">
             <img src="img/virtualisation.targetA.png" width="1019" height="750" style="max-width: 679px" alt="Inside p targetA: the target part on the panel, and a low-pass filter below it" loading="lazy" />
           </a>
           <figcaption>Inside <code>p targetA</code>: the target part, then the filter it controls.</figcaption>
         </figure>
         <figure class="shot">
-          <a href="img/virtualisation.targetB.png" data-zoom-width="1019" aria-label="Enlarge: Inside p targetB: the same target part, and an echo below it">
+          <a href="img/virtualisation.targetB.png" data-zoom-width="1019" data-zoom-alt="Inside p targetB: the same target part, and an echo below it" aria-label="Enlarge: Inside p targetB: the same target part, and an echo below it">
             <img src="img/virtualisation.targetB.png" width="1019" height="952" style="max-width: 679px" alt="Inside p targetB: the same target part, and an echo below it" loading="lazy" />
           </a>
           <figcaption>Inside <code>p targetB</code>: the same target part, with an echo.</figcaption>
@@ -1422,8 +1429,8 @@ et3tPzuUh2xa6KZQIQqZ8Ue9+Grlc7eK
           joined both ways: <code>rawfloat $1</code> sets the dial from the
           number box's value, and the dial's right outlet, its normalised
           value from 0 to 1, feeds the number box back. The dial's left outlet
-          drives the effect in its own range and units. That is why one knob
-          from 0 to 1 can address parameters of any range.
+          drives the effect in its own range and units, so one knob from 0 to
+          1 can address parameters of any range.
         </p>
         <p>
           Three scripting names inside the target part are fixed, and every
@@ -1697,14 +1704,14 @@ et3tPzuUh2xa6KZQIQqZ8Ue9+Grlc7eK
             overlay.className = 'zoom-overlay';
             overlay.setAttribute('role', 'dialog');
             overlay.setAttribute('aria-modal', 'true');
-            overlay.setAttribute('aria-label', src.alt);
+            overlay.setAttribute('aria-label', a.dataset.zoomAlt || src.alt);
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'zoom-close';
             btn.textContent = 'Close';
             var img = document.createElement('img');
             img.src = a.href;
-            img.alt = src.alt;
+            img.alt = a.dataset.zoomAlt || src.alt;
             img.style.width = a.dataset.zoomWidth + 'px';
             overlay.appendChild(btn);
             overlay.appendChild(img);
