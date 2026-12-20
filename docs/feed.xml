@@ -6,8 +6,18 @@
     <link>https://noisewrangler.art/</link>
     <atom:link href="https://noisewrangler.art/feed.xml" rel="self" type="application/rss+xml" />
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 17:00:45 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 17:20:15 GMT</lastBuildDate>
     <generator>Noise Wrangler RSS Generator</generator>
+
+    <item>
+        <title>A Max/MSP Skill for Claude Code</title>
+        <description>A Claude Code skill and Python command line for writing, testing and sharing Max/MSP patches, and how I used it to turn a five-year-old instrument into ten snippets.</description>
+        <link>https://noisewrangler.art/articles/max-patcher-skill/</link>
+        <guid>https://noisewrangler.art/articles/max-patcher-skill/</guid>
+        <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+        <category>Presques Riens</category>
+        <enclosure url="https://noisewrangler.art/media/max-patcher-skill.jpg" type="image/jpeg" length="0" />
+    </item>
 
     <item>
         <title>Max/MSP Tricks for Chance and Control: Ten Patches from the Chaos Conductor</title>

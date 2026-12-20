@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A Claude Code skill and Python command line for writing, testing and sharing Max/MSP patches, and how I used it to turn a five-year-old instrument into ten snippets."
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <title>A Max/MSP Skill for Claude Code - Noise Wrangler</title>
+    <meta
+      property="og:title"
+      content="A Max/MSP Skill for Claude Code - Noise Wrangler"
+    />
+    <meta
+      property="og:description"
+      content="A Claude Code skill and Python command line for writing, testing and sharing Max/MSP patches, and how I used it to turn a five-year-old instrument into ten snippets."
+    />
+    <meta
+      property="og:image"
+      content="https://noisewrangler.art/media/max-patcher-skill.jpg"
+    />
+    <meta
+      property="og:url"
+      content="https://noisewrangler.art/articles/max-patcher-skill/"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Noise Wrangler" />
+    <meta
+      property="article:published_time"
+      content="2026-12-20T12:00:00.000Z"
+    />
+  </head>
+  <body class="body">
+    <header>
+      <div class="header-content">
+        <a href="https://noisewrangler.art">
+          <div id="title">
+            <img
+              id="logo"
+              src="../../media/Noise-Wrangler-logo-rounded.svg"
+              alt="Noise Wrangler Logo"
+            />
+            <div id="title-text">
+              <h1>Noise Wrangler</h1>
+
+              <div class="byline">
+                <span>Sonic Explorations</span>
+                <span class="by-name">by Jean-Philippe Drecourt</span>
+              </div>
+            </div>
+          </div>
+        </a>
+        <div class="header-block-diagram">
+          <img
+            src="../../media/fishy-metro-square.png"
+            alt="Sound synthesis block diagram"
+          />
+        </div>
+        <div class="header-image">
+          <img
+            src="../../media/20241220_015_Barreiro-Improvised-AMAC_cred_VeraMarmelo.JPG"
+            alt="Jean-Philippe Drecourt performing live"
+          />
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <ul class="nav-menu">
+          <li><a href="../../index.html" class="nav-link">Home</a></li>
+          <li>
+            <a href="../../presques-riens.html" class="nav-link"
+              >Presques Riens</a
+            >
+          </li>
+          <li><a href="../../about.html" class="nav-link">Biography</a></li>
+          <li><a href="../../now.html" class="nav-link">Now</a></li>
+          <li>
+            <a href="../../feed.xml" class="nav-link">RSS</a>
+          </li>
+          <li><a href="../../contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <article>
+      <h2>A Max/MSP Skill for Claude Code</h2>
+
+      <div class="article-content">
+        <p>
+          <em>A skill for writing, testing and sharing Max/MSP patches with
+          Claude Code.</em>
+        </p>
+
+        <div class="protocol-section">
+          <h3 id="get-it">Get it</h3>
+          <ol>
+            <li>
+              <strong>Clone</strong> from
+              <a href="https://github.com/jpdrecourt/max-patcher-skill">
+                github.com/jpdrecourt/max-patcher-skill</a>
+            </li>
+            <li>
+              <strong>Install</strong> in a virtual environment:
+              <code>python -m venv .venv</code>, then
+              <code>.venv\Scripts\python -m pip install -e .</code>
+            </li>
+            <li>
+              <strong>Copy</strong> <code>skill/max-patcher</code> into
+              <code>~/.claude/skills/</code>
+            </li>
+            <li>
+              <strong>Ask</strong> Claude Code for a patch, or hand it one of
+              yours.
+            </li>
+          </ol>
+          <p>
+            Python 3.10+, Windows, Max 9. MIT licensed.
+          </p>
+        </div>
+
+        <h3 id="what-i-used-it-for">What I used it for</h3>
+        <p>
+          The Chaos Conductor, the instrument I perform with, grew over five
+          years from practice, research and iterative problem solving. The
+          patch has very few comments, and I am the one who knows its quirks.
+          The code was functional but unshareable.
+        </p>
+        <p>
+          With the skill, Claude Code read the patch and gave me a long list
+          of parts worth lifting out. I selected ten, then guided the
+          reorganisation of each into something useful for others: a small
+          example, commented and readable by humans. Some of the code came
+          out simpler than it went in, the virtualisation especially. The
+          result is
+          <a href="../max-tricks-chaos-conductor/"
+            >Max/MSP Tricks for Chance and Control</a
+          >, ten snippets to paste into your own patches.
+        </p>
+        <p>
+          It took about a week from scratch, writing the article included. By
+          hand I would count a month, and I may have given up along the way.
+          The LLM took care of the tedious reorganisation.
+        </p>
+
+        <h3 id="how-it-works">How it works</h3>
+        <p>
+          A Max patch is a JSON file, and Claude edits that file directly.
+          Models get Max wrong in predictable ways: objects that do not
+          exist, wrong inlet counts, patchcords to ports an object lacks.
+          Four tools catch these.
+        </p>
+        <ul>
+          <li>
+            <strong>Render</strong> draws the patch as a picture with each
+            box labelled, so the model sees the layout.
+          </li>
+          <li>
+            <strong>Route and lint</strong> lay out the patchcords and
+            report the ones that lead nowhere.
+          </li>
+          <li>
+            <strong>Test</strong> runs the patch in Max and checks its
+            output against a written expectation. The Bernoulli gate example
+            in the repository is tested over 58 000 bangs.
+          </li>
+          <li>
+            <strong>Encode</strong> writes the Copy Compressed text another
+            Max user pastes.
+          </li>
+        </ul>
+        <p>
+          <a href="https://github.com/shakfu/py2max">py2max</a> and
+          <a href="https://github.com/Barnard-PL-Labs/MaxPy">MaxPyLang</a>
+          generate patches from Python code, and
+          <a href="https://github.com/tiianhk/MaxMSP-MCP-Server"
+            >MaxMSP-MCP-Server</a
+          >
+          lets an agent drive a patch that is open in Max. Here the file is
+          the source of truth, including every edit I make in Max.
+        </p>
+
+        <h3 id="limits">Limits</h3>
+        <p>
+          This covers the coding only. The test never switches audio on: it
+          checks that the objects exist, the cords connect and the control
+          logic behaves. Listening stays with a human. Tested on Windows 11
+          with Max 9.2.
+        </p>
+
+        <p>
+          <em>Written with Claude Fable on December 20, 2026.</em>
+        </p>
+        <div class="image-credit">
+          <img src="../../media/max-patcher-skill.jpg" alt="A Bernoulli gate patch as the skill renders it for the model: each Max object drawn with its id above it" />
+          <p><em>The Bernoulli gate example as the skill renders it, each box labelled with its id.</em></p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img
+            class="footer-img"
+            src="../../media/Noise-Wrangler-logo-rounded.svg"
+            alt="Noise Wrangler Logo"
+          />
+        </div>
+        <div class="footer-social">
+          <a
+            href="https://noisewrangler.bandcamp.com/"
+            aria-label="Noise Wrangler Bandcamp"
+            >Bandcamp (NW)</a
+          >
+          <a
+            href="https://jpdrecourt.bandcamp.com/"
+            aria-label="Drecourt Bandcamp"
+            >Bandcamp (JPD)</a
+          >
+          <a
+            href="https://www.instagram.com/noise_wrangler/"
+            aria-label="Instagram"
+            >Instagram</a
+          >
+        </div>
+      </div>
+      <div class="footer-copyright">
+        <p>&copy; 2025 Jean-Philippe Drecourt. All rights reserved.</p>
+      </div>
+    </footer>
+    <script
+      data-goatcounter="https://noisewrangler.goatcounter.com/count"
+      async
+      src="//gc.zgo.at/count.js"
+    ></script>
+  </body>
+</html>
