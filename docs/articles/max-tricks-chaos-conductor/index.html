@@ -121,8 +121,9 @@
           >, presented with a
           <a href="../../media/drecourt-smc26-poster.pdf">poster</a>. The
           code of the instrument itself is not
-          presentable. I felt it was much more relevant to show the tools I
-          used to build it.
+          presentable. I felt it was much more relevant to show some of the
+          functionalities central to how it works, and the problems I tried
+          to solve.
         </p>
 
         <figure class="shot">
@@ -141,30 +142,35 @@
         </p>
         <ul>
           <li>
-            <a href="#bernoulli-gate">Bernoulli gate</a>: let each bang through
-            with probability p.
+            <a href="#bernoulli-gate">Bernoulli gate</a>: set the density of
+            events, by letting each bang through with probability p.
           </li>
           <li>
-            <a href="#birandf">Bipolar random float</a>: a uniform random value
-            in ±range, set by one number.
+            <a href="#birandf">Bipolar random float</a>: random jitter around
+            a value, in ±range set by one number.
           </li>
           <li>
-            <a href="#normalize">Normalise</a>: make a list sum to 1.
+            <a href="#normalize">Normalise</a>: turn a list of weights into
+            probabilities that sum to 1.
           </li>
           <li>
-            <a href="#cumulate">Cumulate</a>: the running total of a list.
+            <a href="#cumulate">Cumulate</a>: turn probabilities into the
+            thresholds a random draw is compared against, the running total
+            of a list.
           </li>
           <li>
-            <a href="#weighted-draw">Weighted draw</a>: pick an index with
-            probabilities set by a list of weights.
+            <a href="#weighted-draw">Weighted draw</a>: choose among several
+            options, some more often than others. An earlier version of the
+            instrument used it to pick the next state of a Markov chain.
           </li>
           <li>
-            <a href="#positive-poisson">Positive Poisson</a>: a Poisson count
-            that is never zero.
+            <a href="#positive-poisson">Positive Poisson</a>: a random count
+            of events that is never zero. It counts the events in every
+            sample trigger and in the fishy metro.
           </li>
           <li>
-            <a href="#fishy-metro">Fishy metro</a>: a clock that dwells on two
-            intervals for a random number of ticks.
+            <a href="#fishy-metro">Fishy metro</a>: an irregular pulse, from a
+            clock that dwells on two intervals for a random number of ticks.
           </li>
         </ul>
         <p>
@@ -175,20 +181,24 @@
         </p>
         <ul>
           <li>
-            <a href="#glider-dial">Glider dial</a>: one dial showing both the
-            target and the glided value.
+            <a href="#glider-dial">Glider dial</a>: follow a parameter that
+            glides, on one dial showing the target you set and the value on
+            its way there.
           </li>
           <li>
-            <a href="#matrix-cursor">Matrix cursor</a>: edit a grid with three
-            dials.
+            <a href="#matrix-cursor">Matrix cursor</a>: edit a routing matrix
+            from three dials.
           </li>
           <li>
-            <a href="#vst-debounce">VST debounce</a>: re-ask a plug-in for a
-            parameter after a burst of changes.
+            <a href="#vst-debounce">VST debounce</a>: keep a dial true to a
+            plug-in. A <code>vst~</code> can leave out the last value of a
+            move, and the dial that follows it ends up a bit off; this asks
+            again once the changes stop.
           </li>
           <li>
-            <a href="#virtualisation">Virtualisation</a>: one knob, re-pointed
-            at different targets during the performance.
+            <a href="#virtualisation">Virtualisation</a>: reach many
+            parameters from a few knobs, each re-pointed at different targets
+            during the performance.
           </li>
         </ul>
         <p>
@@ -198,15 +208,15 @@
 
         <h3>How to use this page</h3>
         <p>
-          Each section shows the patch as a screenshot; click it to enlarge.
-          Click <strong>Copy patch</strong>, then in Max choose File &gt; New
+          Each section shows the pattern, the part of the patch to lift;
+          click it to see the whole example. Click <strong>Copy patch</strong>, then in Max choose File &gt; New
           From Clipboard (or open a new patcher and Edit &gt; Paste). The
           example runs as pasted, with its defaults in the object arguments.
         </p>
         <ul>
           <li>
-            The grey <strong>panel</strong> holds the pattern: the boxes to
-            lift into your own patch.
+            In the example, the grey <strong>panel</strong> holds the pattern:
+            the boxes to lift into your own patch.
           </li>
           <li>
             The left margin names the other zones: <em>try it</em> for the
@@ -233,8 +243,8 @@
           it reshapes a rhythm you can neither control in detail nor get wrong.
         </p>
         <figure class="shot">
-          <a href="img/bernoulli-gate.png" data-zoom-width="726" aria-label="Enlarge: The Bernoulli gate patch in Max">
-            <img src="img/bernoulli-gate.png" width="726" height="907" style="max-width: 484px" alt="The Bernoulli gate patch in Max" loading="lazy" />
+          <a href="img/bernoulli-gate.png" data-zoom-width="726" aria-label="The whole example: The Bernoulli gate patch in Max">
+            <img src="img/bernoulli-gate.panel.png" width="620" height="282" style="max-width: 413px" alt="The Bernoulli gate patch in Max" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -307,8 +317,8 @@ WtHq2Jl7Uq+TbCAR9MyyHU35pDtQBYGYUR0uC9xhlBKjEXcyq+CPngzng
           a time interval.
         </p>
         <figure class="shot">
-          <a href="img/birandf.png" data-zoom-width="1037" aria-label="Enlarge: The bipolar random float patch in Max, running: ten bars above and below zero">
-            <img src="img/birandf.png" width="1037" height="954" style="max-width: 691px" alt="The bipolar random float patch in Max, running: ten bars above and below zero" loading="lazy" />
+          <a href="img/birandf.png" data-zoom-width="1037" aria-label="The whole example: The bipolar random float patch in Max, running: ten bars above and below zero">
+            <img src="img/birandf.panel.png" width="644" height="279" style="max-width: 429px" alt="The bipolar random float patch in Max, running: ten bars above and below zero" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -377,8 +387,8 @@ XhAc3vicxTWppqL+WyA5cUditJTY4dLWbbjpGdk.xWzRzW8vriGyh9J81A83
           first step inside the <a href="#weighted-draw">weighted draw</a>.
         </p>
         <figure class="shot">
-          <a href="img/normalize.png" data-zoom-width="965" aria-label="Enlarge: The normalise patch in Max">
-            <img src="img/normalize.png" width="965" height="973" style="max-width: 643px" alt="The normalise patch in Max" loading="lazy" />
+          <a href="img/normalize.png" data-zoom-width="965" aria-label="The whole example: The normalise patch in Max">
+            <img src="img/normalize.panel.png" width="791" height="586" style="max-width: 527px" alt="The normalise patch in Max" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -442,8 +452,8 @@ AsaklEbvCoMkhX+GgRx2xZJrwf2.aI27bciFUM+e+XKX+pe+emNR7sB
           <a href="#weighted-draw">weighted draw</a>.
         </p>
         <figure class="shot">
-          <a href="img/cumulate.png" data-zoom-width="929" aria-label="Enlarge: The cumulate patch in Max">
-            <img src="img/cumulate.png" width="929" height="793" style="max-width: 619px" alt="The cumulate patch in Max" loading="lazy" />
+          <a href="img/cumulate.png" data-zoom-width="929" aria-label="The whole example: The cumulate patch in Max">
+            <img src="img/cumulate.panel.png" width="710" height="406" style="max-width: 473px" alt="The cumulate patch in Max" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -502,8 +512,8 @@ o+KSpvaPmNGFRptqp+a10oR5g292vwDPL
           several things with a bias you can change while playing.
         </p>
         <figure class="shot">
-          <a href="img/weighted-draw.png" data-zoom-width="1660" aria-label="Enlarge: The weighted draw patch in Max after about 300 draws with the weights 1 2 3 4: the four bars rise in that proportion">
-            <img src="img/weighted-draw.png" width="1660" height="1144" style="max-width: 1107px" alt="The weighted draw patch in Max after about 300 draws with the weights 1 2 3 4: the four bars rise in that proportion" loading="lazy" />
+          <a href="img/weighted-draw.png" data-zoom-width="1660" aria-label="The whole example: The weighted draw patch in Max after about 300 draws with the weights 1 2 3 4: the four bars rise in that proportion">
+            <img src="img/weighted-draw.panel.png" width="841" height="452" style="max-width: 561px" alt="The weighted draw patch in Max after about 300 draws with the weights 1 2 3 4: the four bars rise in that proportion" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -639,8 +649,8 @@ BNSgn1Qgl4c+3+GLRcwI
           the count.
         </p>
         <figure class="shot">
-          <a href="img/positive-poisson.png" data-zoom-width="1566" aria-label="Enlarge: The positive Poisson patch in Max">
-            <img src="img/positive-poisson.png" width="1566" height="1222" style="max-width: 1044px" alt="The positive Poisson patch in Max" loading="lazy" />
+          <a href="img/positive-poisson.png" data-zoom-width="1566" aria-label="The whole example: The positive Poisson patch in Max">
+            <img src="img/positive-poisson.panel.png" width="1490" height="755" style="max-width: 993px" alt="The positive Poisson patch in Max" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -742,8 +752,8 @@ ZnotiMDVSg4I8UDTcRNsaF9yRPeIEu44+GrX4MpA
           irregular pulse, shaped by the interval, the factor and the two λ.
         </p>
         <figure class="shot">
-          <a href="img/fishy-metro.png" data-zoom-width="1510" aria-label="Enlarge: The fishy metro patch in Max">
-            <img src="img/fishy-metro.png" width="1510" height="1422" style="max-width: 1007px" alt="The fishy metro patch in Max" loading="lazy" />
+          <a href="img/fishy-metro.png" data-zoom-width="1510" aria-label="The whole example: The fishy metro patch in Max">
+            <img src="img/fishy-metro.panel.png" width="1420" height="910" style="max-width: 947px" alt="The fishy metro patch in Max" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -905,8 +915,8 @@ qKOlWubnd2qwTUcBUkmdLoYChuByVTmQHUqaphCMIQQcxj7o+3+C0W+ix
           ignores the mouse and shows the glided value."
         </p>
         <figure class="shot">
-          <a href="img/glider-dial.png" data-zoom-width="890" aria-label="Enlarge: The glider dial patch in Max, mid-glide: the Gain dial is blue up to the glided value 50 and yellow from there to the target 127">
-            <img src="img/glider-dial.png" width="890" height="1080" style="max-width: 593px" alt="The glider dial patch in Max, mid-glide: the Gain dial is blue up to the glided value 50 and yellow from there to the target 127" loading="lazy" />
+          <a href="img/glider-dial.png" data-zoom-width="890" aria-label="The whole example: The glider dial patch in Max, mid-glide: the Gain dial is blue up to the glided value 50 and yellow from there to the target 127">
+            <img src="img/glider-dial.panel.png" width="733" height="410" style="max-width: 489px" alt="The glider dial patch in Max, mid-glide: the Gain dial is blue up to the glided value 50 and yellow from there to the target 127" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -999,8 +1009,8 @@ RUrKU+AJvEWT7.orsjaoB.qi5SppxUE2Cdal5SpcXvoj7.s8baDfKgBtEP01
           routing matrix of the Chaos Conductor.
         </p>
         <figure class="shot">
-          <a href="img/matrix-cursor.png" data-zoom-width="2242" aria-label="Enlarge: The matrix cursor patch in Max">
-            <img src="img/matrix-cursor.png" width="2242" height="1292" style="max-width: 1495px" alt="The matrix cursor patch in Max" loading="lazy" />
+          <a href="img/matrix-cursor.png" data-zoom-width="2242" aria-label="The whole example: The matrix cursor patch in Max">
+            <img src="img/matrix-cursor.panel.png" width="2136" height="951" style="max-width: 1424px" alt="The matrix cursor patch in Max" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -1110,8 +1120,8 @@ eeZ0uKDTp5LccV0GTxcUGNOcEZ+zK+Of0YtRH
           after a burst of changes stops.
         </p>
         <figure class="shot">
-          <a href="img/vst-debounce.png" data-zoom-width="1544" aria-label="Enlarge: The VST debounce patch in Max: the debounce on the panel, and at the top right the last messages a vst~ would receive">
-            <img src="img/vst-debounce.png" width="1544" height="1222" style="max-width: 1029px" alt="The VST debounce patch in Max: the debounce on the panel, and at the top right the last messages a vst~ would receive" loading="lazy" />
+          <a href="img/vst-debounce.png" data-zoom-width="1544" aria-label="The whole example: The VST debounce patch in Max: the debounce on the panel, and at the top right the last messages a vst~ would receive">
+            <img src="img/vst-debounce.panel.png" width="920" height="463" style="max-width: 613px" alt="The VST debounce patch in Max: the debounce on the panel, and at the top right the last messages a vst~ would receive" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
@@ -1211,8 +1221,8 @@ uHqz6poOUeOYj+Rlf5DBZeVy6V2AjvyJfwSInhHS688v5HKk+WifTTkUuIHj
           <a href="#virtualisation-use">Using it in your own patch</a>.
         </p>
         <figure class="shot">
-          <a href="img/virtualisation.png" data-zoom-width="1428" aria-label="Enlarge: The virtualisation patch in Max: the controls at the top, the surface and readout panels below">
-            <img src="img/virtualisation.png" width="1428" height="1374" style="max-width: 952px" alt="The virtualisation patch in Max: the controls at the top, the surface and readout panels below" loading="lazy" />
+          <a href="img/virtualisation.png" data-zoom-width="1428" aria-label="The whole example: The virtualisation patch in Max: the controls at the top, the surface and readout panels below">
+            <img src="img/virtualisation.panel.png" width="1253" height="937" style="max-width: 835px" alt="The virtualisation patch in Max: the controls at the top, the surface and readout panels below" loading="lazy" />
           </a>
         </figure>
         <div class="patch">
